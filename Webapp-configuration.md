@@ -30,6 +30,8 @@ There are various files that can be placed under data root directory (e.g. `/var
 
 The directory where to find include files can be configured in the read-only configuration with the `includeRoot` property.
 
+In general, be careful with what you put inside these files. Especially the `header_include` is sensitive - if you put too high elements in there, it could corrupt the rendering of the pages.
+
 # webapp parameters
 
 You might need to modify the web application if you don't store the
