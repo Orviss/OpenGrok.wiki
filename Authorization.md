@@ -4,7 +4,9 @@ If OpenGrok instance is deployed in an environment where indexed data (usually s
 
 In order to perform [authorization](https://en.wikipedia.org/wiki/Authorization), [authentication](https://en.wikipedia.org/wiki/Authentication) needs to be performed first. By itself, OpenGrok does not perform any authentication, this is to be performed by the application server (e.g. Tomcat) or by a reverse proxy passing data to and from the application server. This is deliberate design decision that allows for very flexible configurations.
 
-The OpenGrok authorization framework resembles the [PAM](https://en.wikipedia.org/wiki/Pluggable_authentication_module), i.e. the configuration specifies a stack of authorization plugins where each plugin instance is paired with a flag saying how to interpret the decision of the plugin.
+The OpenGrok authorization framework resembles the [PAM](https://en.wikipedia.org/wiki/Pluggable_authentication_module), i.e. the configuration specifies a stack of authorization plugins where each plugin instance is paired with a flag saying how to interpret the decision of the plugin. The framework covers all aspects of the web application, i.e. both the web interfaces as well as the RESTful API endpoints.
+
+The general idea is that users are able to see/query the OpenGrok service but will only get the data they are authorized to view.
 
 OpenGrok distribution contains set of various plugins that can be used for various scenarios. You can find the set of plugins in a single JAR file stored in `share/lib/plugins.jar` inside the OpenGrok distribution archive. If that is not enough, custom plugins can be implemented using the documented programmatic API. For details about the plugin implementation (handy when implementing custom plugin) see https://github.com/oracle/opengrok/wiki/Authorization-framework-internals
 
@@ -16,26 +18,22 @@ You can configure:
 
 1. Plugin directory
 
-   The configuration has been moved from `web.xml` to the usual OpenGrok configuration XML file. The way you provide new plugin directory is by creating a new XML configuration "read-only configuration" file which gets merged with the configuration made by the indexer.
+   The plugin directory is set in [read-only configuration](https://github.com/oracle/opengrok/wiki/Read-only-configuration) file using the `pluginDirectory` property with a `String` parameter with absolute path to the directory with plugins.
 
-   There in the file provide a new variable named `pluginDirectory` with a `String` parameter with absolute path to the directory with plugins.
+   By default the directory points to the `plugins` subdirectory under the data root directory. If no plugin is available/the directory does not exist then the framework allows every request.
 
-   By default the directory points to `OPENGROK_DATA_ROOT`/plugins. The `OPENGROK_DATA_ROOT` is the `dataRoot` directory set in the main `configuration.xml`. If no plugin is available/the directory does not exist then the framework allows every request.
+   OpenGrok authorization framework expects plugin files (in the form of `.class` files or `.jar` archives) in that directory, loads those files as plugins and then uses them to perform the authorization for each request.
 
-   OpenGrok authorization framework expects plugin classes in that directory, it loads those classes in
-   memory as plugins and then perform the authorization for each request.
-
-   If plugin directory does not exist or if it contains no plugins the framework just allows
-   every request.
-
-1. Watchdog service
+1. Plugin watchdog service
 
    Similar for the watchdog service there is a dedicated option in the configuration which you can set as described above. The name of it is `authorizationWatchdogEnabled` and the value is a `boolean` type. 
 
    This service watches for changes (even recursive) in the plugin directory
    and if such change was done (modifing, deleting); it reloads the plugins.
-   All old plugins in memory are discarded and only the plugins contained in
-   plugin directory are loaded. This is done in real time
+   Old plugins in memory are discarded and only the plugins contained in
+   plugin directory are loaded. This is done in real time.
+
+   This option is useful for development.
 
    **NOTE: Modification of every file in plugin directory is propagated as an event. This means that modifying bunch**
    **of files in the plugin directory leads to several reload events**
@@ -44,13 +42,7 @@ You can configure:
 
 1. Authorization stack
 
-   Discussed below. 
-
-1. Provide a plugin
-
-   You can provide your own plugin by putting the compiled plugin class (.class or in .jar) into plugin directory.
-
-   **NOTE: The important experience came out when using .jar files and is discussed in [troubleshooting](#troubleshooting) section.**
+   Discussed below.
 
 ## A stack of plugins
 
