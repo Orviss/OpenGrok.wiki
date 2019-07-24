@@ -6,6 +6,8 @@ In order to perform [authorization](https://en.wikipedia.org/wiki/Authorization)
 
 The OpenGrok authorization framework resembles the [PAM](https://en.wikipedia.org/wiki/Pluggable_authentication_module), i.e. the configuration specifies a stack of authorization plugins where each plugin instance is paired with a flag saying how to interpret the decision of the plugin.
 
+OpenGrok distribution contains set of various plugins that can be used for various scenarios. If that is not enough, custom plugins can be implemented using the documented programmatic API.
+
 ## Configuration
 
 You can configure:
