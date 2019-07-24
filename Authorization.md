@@ -1,5 +1,11 @@
 # Using OpenGrok authorization
 
+If OpenGrok instance is deployed in an environment where indexed data (usually source code) needs to be protected for some reason, the built in authorization framework can be used to provide access controls with high granularity.
+
+In order to perform [authorization](https://en.wikipedia.org/wiki/Authorization), [authentication](https://en.wikipedia.org/wiki/Authentication) needs to be performed first. By itself, OpenGrok does not perform any authentication, this is to be performed by the application server (e.g. Tomcat) or by a reverse proxy passing data to and from the application server. This is deliberate design decision that allows for very flexible configurations.
+
+The OpenGrok authorization framework resembles the [PAM](https://en.wikipedia.org/wiki/Pluggable_authentication_module), i.e. the configuration specifies a stack of authorization plugins where each plugin instance is paired with a flag saying how to interpret the decision of the plugin.
+
 ## Configuration
 
 You can configure:
@@ -18,7 +24,7 @@ You can configure:
    If plugin directory does not exist or if it contains no plugins the framework just allows
    every request.
 
-2. Watchdog service
+1. Watchdog service
 
    Similar for the watchdog service there is a dedicated option in the configuration which you can set as described above. The name of it is `authorizationWatchdogEnabled` and the value is a `boolean` type. 
 
@@ -32,11 +38,11 @@ You can configure:
    
    By default the value is `false`.
 
-3. Authorization stack
+1. Authorization stack
 
    Discussed under advanced configuration. 
 
-4. Provide a plugin
+1. Provide a plugin
 
    You can provide your own plugin by putting the compiled plugin class (.class or in .jar) into plugin directory.
 
