@@ -1,5 +1,4 @@
-# HTTP Basic Tutorial
-This is an example using HTTP Basic authorization. 
+This is an example of how to use the [Authorization framework](https://github.com/oracle/opengrok/wiki/Authorization) with HTTP Basic authentication. 
 
 This example has several presumptions:
 
@@ -9,6 +8,7 @@ This example has several presumptions:
 4. you have set the plugin directory or you know where it is ([described above](#configuration))
 
 ## Setting up Tomcat
+
 HTTP Basic is supported by Tomcat and we can configure a simple example including users and roles.
 How we can set up the Tomcat is described in [this tutorial](http://www.avajava.com/tutorials/lessons/how-do-i-use-basic-authentication-with-tomcat.html) using users and roles defined by us.
 
