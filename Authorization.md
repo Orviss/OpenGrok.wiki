@@ -6,7 +6,7 @@ In order to perform [authorization](https://en.wikipedia.org/wiki/Authorization)
 
 The OpenGrok authorization framework resembles the [PAM](https://en.wikipedia.org/wiki/Pluggable_authentication_module), i.e. the configuration specifies a stack of authorization plugins where each plugin instance is paired with a flag saying how to interpret the decision of the plugin.
 
-OpenGrok distribution contains set of various plugins that can be used for various scenarios. If that is not enough, custom plugins can be implemented using the documented programmatic API.
+OpenGrok distribution contains set of various plugins that can be used for various scenarios. If that is not enough, custom plugins can be implemented using the documented programmatic API. For details about the plugin implementation (handy when implementing custom plugin) see https://github.com/oracle/opengrok/wiki/Authorization-framework-internals
 
 ## Configuration
 
@@ -42,7 +42,7 @@ You can configure:
 
 1. Authorization stack
 
-   Discussed under advanced configuration. 
+   Discussed below. 
 
 1. Provide a plugin
 
@@ -50,13 +50,7 @@ You can configure:
 
    **NOTE: The important experience came out when using .jar files and is discussed in [troubleshooting](#troubleshooting) section.**
 
-For details about the plugin implementation (handy when implementing custom plugin) see https://github.com/oracle/opengrok/wiki/Authorization-framework-internals
-
-## Advanced configuration
-
-The new 1.0 release contain a new feature about how to configure the plugin invocation in more details.
-
-### A stack of plugins
+## A stack of plugins
 
 The plugins form a linear structure of a list (called stack). The order of invocation of the plugins methods `isAllowed` is determined by their position in the stack. Moreover you can configure a different flag for each of your plugins which is respected when performing the authorization.
 
@@ -70,7 +64,7 @@ There are three flags:
 
 These are inspired by the [PAM Authorization framework](https://docs.oracle.com/cd/E23823_01/html/816-4557/pam-1.html) and the definition is taken directly from the man pages of the PAM configuration. However OpenGrok does not implement all PAM flags.
 
-#### Backwards compatibility
+### Backwards compatibility
 
 You can use the authorization framework without providing such an advanced configuration because all loaded plugins which do not occur in this advanced configuration are appended to the list with **REQUIRED** flag. However, as of the nature of the class discovery this means that the order of invocation of these plugins is rather random.
 
