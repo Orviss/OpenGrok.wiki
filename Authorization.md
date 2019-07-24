@@ -68,7 +68,7 @@ You can use the authorization framework without providing such an advanced confi
 
 ### Example
 
-This is an example entry for the "read-only configuration". This defines three plugins, each of them has a different role and so affect the stack processing in different way. Use the class name to specify the targeted plugin and one of the flags as the authorization role. This stack is then for every request processed from the top to the bottom (as it is a list) evaluating the flags with the particular plugin decisions.
+This is an example snippet that can be inserted into the [read-only configuration](https://github.com/oracle/opengrok/wiki/Read-only-configuration) file. This defines three plugins, each of them has a different role and so affect the stack processing in different way. Use the class name to specify the targeted plugin and one of the flags as the authorization role. This stack is then used for every request and is processed from the top to the bottom (as it is a list) evaluating the flags with the particular plugin decisions.
 
 ```xml
 <void property="pluginStack">
