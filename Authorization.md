@@ -8,6 +8,8 @@ The OpenGrok authorization framework resembles the [PAM](https://en.wikipedia.or
 
 OpenGrok distribution contains set of various plugins that can be used for various scenarios. If that is not enough, custom plugins can be implemented using the documented programmatic API. For details about the plugin implementation (handy when implementing custom plugin) see https://github.com/oracle/opengrok/wiki/Authorization-framework-internals
 
+Fully working example on how to use the authorization framework combined with HTTP Basic authentication provided by Tomcat is [here](https://github.com/oracle/opengrok/wiki/Authorization-based-on-HTTP-Basic-Authentication).
+
 ## Configuration
 
 You can configure:
