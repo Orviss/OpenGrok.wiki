@@ -6,7 +6,7 @@ In order to perform [authorization](https://en.wikipedia.org/wiki/Authorization)
 
 The OpenGrok authorization framework resembles the [PAM](https://en.wikipedia.org/wiki/Pluggable_authentication_module), i.e. the configuration specifies a stack of authorization plugins where each plugin instance is paired with a flag saying how to interpret the decision of the plugin.
 
-OpenGrok distribution contains set of various plugins that can be used for various scenarios. If that is not enough, custom plugins can be implemented using the documented programmatic API. For details about the plugin implementation (handy when implementing custom plugin) see https://github.com/oracle/opengrok/wiki/Authorization-framework-internals
+OpenGrok distribution contains set of various plugins that can be used for various scenarios. You can find the set of plugins in a single JAR file stored in `share/lib/plugins.jar` inside the OpenGrok distribution archive. If that is not enough, custom plugins can be implemented using the documented programmatic API. For details about the plugin implementation (handy when implementing custom plugin) see https://github.com/oracle/opengrok/wiki/Authorization-framework-internals
 
 Fully working example on how to use the authorization framework combined with HTTP Basic authentication provided by Tomcat is [here](https://github.com/oracle/opengrok/wiki/Authorization-based-on-HTTP-Basic-Authentication).
 
