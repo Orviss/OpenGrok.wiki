@@ -115,3 +115,7 @@ A typical use of this configuration would be:
 **ExamplePlugin**
   1. Use the user identity determined in the requisite plugin which is stored in the request
   2. Filter the rest of which was not enabled by the previous `Plugin` implementation
+
+### Stack of stacks
+
+For more complex deployments, one can configure stack of stacks of plugins. This is handy if the sub-stacks need to share a pre-requisite plugin but have different needs to perform authorization decisions.
