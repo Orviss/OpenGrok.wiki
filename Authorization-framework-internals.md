@@ -111,3 +111,16 @@ The framework consists of three parts
 Every HTTP 403 error is logged. But information about the user is missing
 because the decision is made by plugins and the filter does not know
 how to interpret the request to get the user from it.
+
+# Troubleshooting
+
+## Using IDE
+
+When using IDE (e.g. IDEA) to build your plugin; you can face a problem when the framework does not load your .jar file with `ClassFormatError` resulting to `ClassNotFoundException`.
+
+Possible solutions are:
+  1. disable debugging symbols
+  2. compile the .java files with `javac` manually and then package it into .jar manually (command above)
+  3. compile the .java files with `javac` manually and use this directory structure (without packaging)
+
+This should solve the problem. If it does not then try to change the code.
