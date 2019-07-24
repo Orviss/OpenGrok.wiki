@@ -328,6 +328,8 @@ Now we have to tell the application that it should use HTTP Basic authentication
     <web-resource-collection>
         <web-resource-name>In general everything needs to be authenticated</web-resource-name>
         <url-pattern>/*</url-pattern> <!-- protect the whole application -->
+        <url-pattern>/api/v1/search</url-pattern> <!-- protect search endpoint whitelisted above -->
+        <url-pattern>/api/v1/suggest/*</url-pattern> <!-- protect suggest endpoint whitelisted above -->
     </web-resource-collection>
 
     <auth-constraint>
