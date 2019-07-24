@@ -115,16 +115,3 @@ A typical use of this configuration would be:
 **ExamplePlugin**
   1. Use the user identity determined in the requisite plugin which is stored in the request
   2. Filter the rest of which was not enabled by the previous `Plugin` implementation
-
-# Troubleshooting
-
-## Using IDE
-
-When using IDE (e.g. IDEA) to build your plugin; you can face a problem when the framework does not load your .jar file with `ClassFormatError` resulting to `ClassNotFoundException`.
-
-Possible solutions are:
-  1. disable debugging symbols
-  2. compile the .java files with `javac` manually and then package it into .jar manually (command above)
-  3. compile the .java files with `javac` manually and use this directory structure (without packaging)
-
-This should solve the problem. If it does not then try to change the code.
