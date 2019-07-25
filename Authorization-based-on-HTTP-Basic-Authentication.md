@@ -1,40 +1,37 @@
-This is an example of how to use the [Authorization framework](https://github.com/oracle/opengrok/wiki/Authorization) with HTTP Basic authentication. 
+This is an example of how to use the [Authorization framework](https://github.com/oracle/opengrok/wiki/Authorization) with HTTP Basic authentication using the Tomcat application server.
 
-This example has several presumptions:
+# Assumptions
 
-1. you have a clean working OpenGrok instance on your machine (no projects, no groups)
-2. you are able to use `Groups` subcommand (available when you clone the github repository under tools)
-3. you have the permission to modify Tomcat files
-4. you have set the plugin directory or you know where it is ([described above](#configuration))
+For this demonstration, we will need to have two projects defined - `foo` and `bar`.
 
-## Setting up Tomcat
+# Setting up Tomcat
 
-HTTP Basic is supported by Tomcat and we can configure a simple example including users and roles.
-How we can set up the Tomcat is described in [this tutorial](http://www.avajava.com/tutorials/lessons/how-do-i-use-basic-authentication-with-tomcat.html) using users and roles defined by us.
+HTTP Basic authentication (as per [RFC 7617](https://datatracker.ietf.org/doc/rfc7617/)) is supported by Tomcat. While in this particular case Tomcat can provide both authentication and authorization, it is recommended to always configure authorization in the OpenGrok web application as it is aware of all the places where authorization needs to be done which is something the application server could not know.
 
-### Tomcat users
+## Tomcat users
+
+In this example, we will define two users. Each user will have access just to the project matching his user name.
 
 We have to modify a Tomcat file to provide information about users and roles in the system. This file is placed in `$CATALINA_BASE/conf/tomcat-users.xml`.
-For purpose of this example add these lines to the file inside the element `<tomcat-users>`.
+For purpose of this example add these lines to the file inside the element `<tomcat-users>`. In its entirety the file will look like this:
 ```xml
-<role rolename="users"/>
-<role rolename="admins"/>
-<role rolename="plugins"/>
-<role rolename="ghost"/>
+<?xml version='1.0' encoding='utf-8'?>
+<tomcat-users xmlns="http://tomcat.apache.org/xml"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://tomcat.apache.org/xml tomcat-users.xsd"
+              version="1.0">
 
-<user username="007" password="123456" roles="users"/>
-<user username="008" password="123456" roles="plugins"/>
-<user username="009" password="123456" roles="users,admins"/>
-<user username="00A" password="123456" roles="admins"/>
-<user username="00B" password="123456" roles="admins,plugins"/>
-<user username="00F" password="123456" roles="ghost"/>
+  <user username="foo" password="bar" roles="tomcat,manager-script"/>
+  <user username="bar" password="foo" roles="tomcat,manager-script"/>
+  <user username="root" password="root" roles="tomcat,manager-script"/>
+</tomcat-users>
 ```
-With these lines we tell Tomcat to set up 4 roles and 6 users with their roles assigned. You can modify the usernames and passwords to fit your needs but
-we will use those in this example.
 
-### Application deployment descriptor
+## Application deployment descriptor
 
-Now we have to tell the application that it should use HTTP Basic authentication to protect its sources. We can do this by modifying a `web.xml` file which is usually placed in the `WEB-INF` directory in your application. Following lines are necessary to get it work.
+Now we have to tell the application that it should use HTTP Basic authentication to authenticate its sources. We can do this by modifying the `web.xml` file which is usually placed in the `WEB-INF` directory in your application. This directory is created once the web application is deployed.
+
+Inserting the following lines into the `web.xml` file (under the top level `web-app` XML element) to make it work:
 
 ```xml
 <security-constraint>
@@ -53,9 +50,7 @@ Now we have to tell the application that it should use HTTP Basic authentication
     </web-resource-collection>
 
     <auth-constraint>
-        <role-name>plugins</role-name> <!-- these are the roles from tomcat-users.xml -->
-        <role-name>users</role-name> <!-- these are the roles from tomcat-users.xml -->
-        <role-name>admins</role-name> <!-- these are the roles from tomcat-users.xml -->
+        <role-name>*</role-name>
     </auth-constraint>
 
     <user-data-constraint>
@@ -65,9 +60,7 @@ Now we have to tell the application that it should use HTTP Basic authentication
 </security-constraint>
 
 <security-role>
-    <role-name>plugins</role-name>
-    <role-name>users</role-name>
-    <role-name>admins</role-name>
+    <role-name>*</role-name>
 </security-role>
 
 <login-config>
@@ -75,132 +68,204 @@ Now we have to tell the application that it should use HTTP Basic authentication
 </login-config>
 ```
 
-## Watch dog service
+Keep in mind that you will need to reinsert these contents with each redeploy since the file will be overwritten with the contents in the `source.war` file.
 
-We would strongly recommend you to turn on the [watchdog service](#configuration) which is suitable for developing plugins, setting the parameter value to `true` via the "read-only configuration".
+This configuration ensures that Tomcat will request the authentication for the specified URLs. The asterisks in the `role-name` elements will make Tomcat to perform authentication only. The fine grained authorization of authenticated users will be then performed by the OpenGrok web application itself. This is the recommended way how to configure authorization.
 
-This forces the application to reload all plugins in the plugin directory when a modification of any file inside it occurs.
+# Web application configuration
 
-## Setting up the repositories
+It is necessary to configure these:
+  - plugin directory path: this is where `plugins.jar` file as found in the distribution archive needs to be placed
+  - authorization stack(s)
+  - whitelists: we are going to use an authorization plugin that is going to check the users against a whitelist to see if they are authorized to view given project(s). In this case the whitelists are stored in the `/var/opengrok/etc` directory. The whitelist is simple text file where each line is a user name.
 
-We need to create a couple of test repositories to show the authorization features.
+Create the whitelists:
 ```
-$ cd "$OPENGROK_SRC_ROOT" # navigate to the source folder
-$ for name in `seq 1 11`; do mkdir "test-project-$name"; cd "test-project-$name"; echo "Give it a try! Hello from $i" > README.md; git init; git config user.email "x"; git config user.name "y"; git add .; git commit -m "init commit"; cd ..; done;
-```
-
-This should create 10 repositories named "test-project-$number" in the source directory.
-
-## Setting up the groupings
-
-See https://github.com/OpenGrok/OpenGrok/wiki/Project-groups
-
-The group names correspond to the roles defined in `tomcat-users.xml` earlier.
-The final group structure should look like this now:
-
-```
-$ groups.py -a opengrok.jar -- -l -i readonly_configuration.xml
-admins ~ "test-project-1|test-project-2|test-project-3|test-project-4"
-users ~ "test-project-5|test-project-6|test-project-7|test-project-8"
-    plugins ~ "test-project-9|test-project-10"
+echo foo > /var/opengrok/etc/foo-whitelist.txt
+echo root >> /var/opengrok/etc/foo-whitelist.txt
+echo bar > /var/opengrok/etc/bar-whitelist.txt
+echo root >> /var/opengrok/etc/bar-whitelist.txt
 ```
 
-## Index
+Now let's save the following into `/var/opengrok/etc/readonly-configuration.xml`:
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<java version="1.8.0_60" class="java.beans.XMLDecoder">
+ <object class="org.opengrok.indexer.configuration.Configuration" id="Configuration0">
 
-Now run the index as usual. Do not forget to use the `-R` option with group configuration as that will pass the groups into the main configuration. **This is the only option how to preserve groups on reindex.**
+  <void property="pluginDirectory">
+   <string>/var/opengrok/share/auth/plugins</string>
+  </void>
 
-## The plugin
+  <void property="pluginStack">
+        <void property="stack">
+            <!-- get user cred from HTTP headers -->
+            <void method="add">
+                <object class="org.opengrok.indexer.authorization.AuthorizationPlugin">
+                    <void property="name">
+                        <string>opengrok.auth.plugin.UserPlugin</string>
+                    </void>
+                    <void property="flag">
+                        <string>REQUISITE</string>
+                    </void>
+                    <void property="setup">
+                        <void method="put">
+                             <string>decoder</string>
+                             <string>opengrok.auth.plugin.decoders.HttpBasicAuthHeaderDecoder</string>
+                        </void>
+                    </void>
+                </object>
+            </void>
 
-Now comes the main part - the plugin itself.
+            <void method="add">
+                <object class="org.opengrok.indexer.authorization.AuthorizationPlugin">
+                    <void property="forProjects">
+                            <void method="add">
+                                <string>foo</string>
+                            </void>
+                    </void>
+                    <void property="name">
+                        <string>opengrok.auth.plugin.UserWhiteListPlugin</string>
+                    </void>
+                    <void property="flag">
+                        <string>REQUIRED</string>
+                    </void>
+                    <void property="setup">
+                        <void method="put">
+                             <string>file</string>
+                             <string>/var/opengrok/etc/foo-whitelist.txt</string>
+                        </void>
+                    </void>
+                </object>
+            </void>
 
-It consists of three parts:
+            <void method="add">
+                <object class="org.opengrok.indexer.authorization.AuthorizationPlugin">
+                    <void property="forProjects">
+                            <void method="add">
+                                <string>bar</string>
+                            </void>
+                    </void>
+                    <void property="name">
+                        <string>opengrok.auth.plugin.UserWhiteListPlugin</string>
+                    </void>
+                    <void property="flag">
+                        <string>REQUIRED</string>
+                    </void>
+                    <void property="setup">
+                        <void method="put">
+                             <string>file</string>
+                             <string>/var/opengrok/etc/bar-whitelist.txt</string>
+                        </void>
+                    </void>
+                </object>
+            </void>
+        </void>
+  </void>
+ </object>
+</java>
+```
 
-1. Permission policy
-2. Group discovery
-3. Authorization check
+Note that the first plugin in the stack was defined to use the `HttpBasicAuthHeaderDecoder`. This decoder converts the data from the HTTP Authorization header produced by Tomcat into an attribute carrying the user name in the request so that is available to other plugins down the stack.
 
-### Permission policy
+Of course, this can be made more sophisticated using [project groups](https://github.com/oracle/opengrok/wiki/Project-groups). A combination of `forProjects` and `forGroups` properties can be used, making this truly flexible, not mentioning the possibility of adding more plugins or sub-stacks to the stack.
 
-You can use whatever policy you want using even external tools in java or you OS. In this example we will use static map defining which user or group has access to which projects.
+# Index
 
-```java
-private static final Map<String, Set<String>> userProjects = new TreeMap<>();
-private static final Map<String, Set<String>> userGroups = new TreeMap<>();
+Now run the Indexer. It is necessary to use the `-R` option with authorization stack configuration. For example:
+```
+-s
+/var/opengrok/src
+-d
+/var/opengrok/data
+-P
+-H
+-S
+-G
+-R
+/var/opengrok/etc/readonly_configuration.xml
+-W
+/var/opengrok/etc/configuration.xml
+-U
+http://localhost:8080/source
+```
 
-static {
-    // all have access to "test-project-11" and some to other "test-project-5" or "test-project-8"
-    userProjects.put("007", new TreeSet<>(Arrays.asList(new String[]{"test-project-11", "test-project-5"})));
-    userProjects.put("008", new TreeSet<>(Arrays.asList(new String[]{"test-project-11", "test-project-8"})));
-    userProjects.put("009", new TreeSet<>(Arrays.asList(new String[]{"test-project-11"})));
-    userProjects.put("00A", new TreeSet<>(Arrays.asList(new String[]{"test-project-11"})));
-    userProjects.put("00B", new TreeSet<>(Arrays.asList(new String[]{"test-project-11"})));
+Note that there are other ways how to make the read-only configuration to be put into effect without running the indexer. This was used just for simplicity. That said, keep in mind that the indexer has to be run with the `-R` option every time, unless use the [project centric](https://github.com/oracle/opengrok/wiki/Per-project-management) workflow using [repository synchronization scripts](https://github.com/oracle/opengrok/wiki/Repository-synchronization).
+
+# Test
+
+Once the indexer completes its work and sends the new configuration to the web application, the authorization configuration will be put into effect. We can test using both web UI and also the RESTful API. Let's use the latter to see if it works. Firstly, we will need [base 64](https://en.wikipedia.org/wiki/Base64) encoded username and password since this is how HTTP Basic authentication works:
+
+```
+$ python3
+Python 3.6.8 (default, Jan 14 2019, 11:02:34) 
+[GCC 8.0.1 20180414 (experimental) [trunk revision 259383]] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import base64
+>>> base64.encodestring(b"bar:foo")
+b'YmFyOmZvbw==\n'
+>>> base64.encodestring(b"root:root")
+b'cm9vdDpyb290\n'
+>>> base64.encodestring(b"foo:bar")
+b'Zm9vOmJhcg==\n'
+```
+
+Then we can use these to perform the queries. The `foo` and `bar` projects were deliberately set to contain a file called `data.txt` with the same content (string `greenparrot`) so let's see if the authorization stack works:
+```
+# try user foo
+$ curl -H 'Authorization: Basic Zm9vOmJhcg==' -s 'http://10.x.y.z:8080/source/api/v1/search?full=greenparrot' | jq
+{
+  "time": 38,
+  "resultCount": 1,
+  "startDocument": 0,
+  "endDocument": 0,
+  "results": {
+    "/foo/data.txt": [
+      {
+        "line": "<b>greenparrot</b>",
+        "lineNumber": "1"
+      }
+    ]
+  }
 }
-
-static {
-    userGroups.put("007", new TreeSet<>(Arrays.asList(new String[]{})));
-    userGroups.put("008", new TreeSet<>(Arrays.asList(new String[]{})));
-    userGroups.put("009", new TreeSet<>(Arrays.asList(new String[]{})));
-    userGroups.put("00A", new TreeSet<>(Arrays.asList(new String[]{})));
-    userGroups.put("00B", new TreeSet<>(Arrays.asList(new String[]{})));
+# try user bar
+$ curl -H 'Authorization: Basic YmFyOmZvbw==' -s 'http://10.x.y.z:8080/source/api/v1/search?full=greenparrot' | jq
+{
+  "time": 74,
+  "resultCount": 1,
+  "startDocument": 0,
+  "endDocument": 0,
+  "results": {
+    "/bar/data.txt": [
+      {
+        "line": "<b>greenparrot</b>",
+        "lineNumber": "1"
+      }
+    ]
+  }
+}
+# try user root
+$ curl -H 'Authorization: Basic cm9vdDpyb290' -s 'http://10.x.y.z:8080/source/api/v1/search?full=greenparrot' | jq
+{
+  "time": 12,
+  "resultCount": 2,
+  "startDocument": 0,
+  "endDocument": 1,
+  "results": {
+    "/bar/data.txt": [
+      {
+        "line": "<b>greenparrot</b>",
+        "lineNumber": "1"
+      }
+    ],
+    "/foo/data.txt": [
+      {
+        "line": "<b>greenparrot</b>",
+        "lineNumber": "1"
+      }
+    ]
+  }
 }
 ```
-
-### Group discovery
-
-The plugin framework which works above our plugin has no idea how specific our plugins wants to be when it does the decisions so there is no way of automate discovery of groups/subgroups/projects in groups. All has to be done in our plugin, preferably only once the plugin is loaded/first used for the particular user (not included in this example).
-
-**The very important implication is that allowing a group does not allow its subgroups neither projects.** Consider this as a feature since it gives you more freedom for allowing or disallowing particular groups and projects.
-
-This is the most important part - if you have found a group for the user then add all of its projects, repositories, subgroups and their underlying objects.
-```java
-
-if ((g = Group.getByName(group)) != null) {
-    // group discovery
-    for (Project p : g.getRepositories()) {
-        userProjects.get(request.getUserPrincipal().getName()).add(p.getDescription());
-    }
-    for (Project p : g.getProjects()) {
-        userProjects.get(request.getUserPrincipal().getName()).add(p.getDescription());
-    }
-    for (Group grp : g.getDescendants()) {
-        for (Project p : grp.getRepositories()) {
-            userProjects.get(request.getUserPrincipal().getName()).add(p.getDescription());
-        }
-        for (Project p : grp.getProjects()) {
-            userProjects.get(request.getUserPrincipal().getName()).add(p.getDescription());
-        }
-        descendants.add(grp.getName());
-    }
-    while (g != null) {
-        descendants.add(g.getName());
-        g = g.getParent();
-    }
-
-}
-```
-
-Eventually, the `userProjects` and `userGroups` are maps of type User-Projects/Groups where we can quickly decide whether the user has the permission for the given entity
-by just looking into the map and the corresponding set.
-
-### Authorization check
-
-The final authorization check is just simple - check if the map contains such Project/Group for the certain user.
-```java
-// for projects
-return userProjects.get(request.getUserPrincipal().getName()).contains(project.getDescription());
-// or for groups
-return userGroups.get(request.getUserPrincipal().getName()).contains(group.getName());
-```
-
-## Running
-
-Now you can compile the plugin as described above in this wiki page and place it into the plugin directory (default `$OPENGROK_DATA_ROOT/plugins`).
-If you enabled watchdog service then you are ready to see the results, otherwise you need to restart the application.
-
-When you enter the application, the page immediately fires an login form where you can enter the credentials (as written in [tomcat users](#tomcat-users)).
-Depending on what you have entered you should see filtered results on the main page and even when you search for anything you should not be able to access other projects.
-
-You can try other accounts by logging out by forgetting the session (`ctrl+shift+delete` + forget current session/this can vary in different browsers).
-
-## Complete code
-[HttpBasicAuthorizationPlugin.java](https://github.com/OpenGrok/OpenGrok/blob/master/plugins/src/opengrok/auth/plugin/HttpBasicAuthorizationPlugin.java)
+Notice that for the RESTful API call to the `/search` endpoint, no projects were specified, so the web app searches all projects the user is authorized to.
+As expected, user `foo` is able to see/search project `foo`, user `bar` project `bar` and user `root` both projects.
