@@ -2,7 +2,12 @@ This is an example of how to use the [Authorization framework](https://github.co
 
 # Assumptions
 
-For this demonstration, we will need to have two projects defined - `foo` and `bar`.
+For this demonstration, we will need to have two projects defined - `foo` and `bar`, both containing a file with some of the content common. Let's assume the source root is the `/var/opengrok/src` directory:
+```
+mkdir /var/opengrok/src/{foo,bar}
+echo greenparrot > /var/opengrok/src/foo/data.txt
+echo greenparrot > /var/opengrok/src/bar/data.txt
+```
 
 # Setting up Tomcat
 
