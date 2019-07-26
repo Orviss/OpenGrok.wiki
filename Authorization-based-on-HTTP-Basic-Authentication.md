@@ -116,7 +116,7 @@ Now let's save the following into `/var/opengrok/etc/readonly-configuration.xml`
                     <void property="setup">
                         <void method="put">
                              <string>decoder</string>
-                             <string>opengrok.auth.plugin.decoders.HttpBasicAuthHeaderDecoder</string>
+                             <string>opengrok.auth.plugin.decoders.UserPrincipalDecoder</string>
                         </void>
                     </void>
                 </object>
