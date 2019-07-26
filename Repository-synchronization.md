@@ -42,7 +42,7 @@ commands:
     '']
 - command: [/scripts/check-indexer-logs.ksh]
 cleanup:
-  command: ['http://localhost:8080/source/api/v1/messages?tag=%PROJECT%', DELETE, '']
+  - command: ['http://localhost:8080/source/api/v1/messages?tag=%PROJECT%', DELETE, '']
 ```
 
 **Note: the above `-U 'http://localhost:8080/source'` twice in `reindex-project` is not a typo. It must be specified twice - for the python and for the indexer.**
@@ -86,6 +86,8 @@ fi
 The `opengrok-sync` script will print any errors to the console and uses file level locking to provide exclusivity of run so it is handy to run from `crontab` periodically.
 
 Each "command" can be either normal command execution (supplying the list of program arguments) or RESTful API call (supplying the HTTP verb and optional payload).
+
+Note that the `cleanup` is a set of commands. If any of them fails (i.e. returns non zero value), the process is not interrupted, unlike the main command sequence.
 
 ## URI specification
 
