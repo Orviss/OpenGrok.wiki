@@ -77,7 +77,7 @@ This configuration ensures that Tomcat will request the authentication for the s
 
 Keep in mind that you will need to reinsert these contents with each redeploy since the file will be overwritten with the contents in the `source.war` file. The `opengrok-deploy` script will help you there - just use the `--insert` option:
 ```
-    opengrok-deploy --insert insert.xml source.war newsrc.war 
+    opengrok-deploy --insert insert.xml source.war /path/to/your/application/server/webapps/newsrc.war 
 ```
 
 Note that the contents to be inserted has to be fully formed XML document. For the above example this needs wrapping the contents inside these elements:
