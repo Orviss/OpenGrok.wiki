@@ -75,7 +75,18 @@ Inserting the following lines into the `web.xml` file (under the top level `web-
 
 This configuration ensures that Tomcat will request the authentication for the specified URLs. The asterisks in the `role-name` elements will make Tomcat to perform authentication only. The fine grained authorization of authenticated users will be then performed by the OpenGrok web application itself. This is the recommended way how to configure authorization.
 
-Keep in mind that you will need to reinsert these contents with each redeploy since the file will be overwritten with the contents in the `source.war` file.
+Keep in mind that you will need to reinsert these contents with each redeploy since the file will be overwritten with the contents in the `source.war` file. The `opengrok-deploy` script will help you there - just use the `--insert` option:
+```
+    opengrok-deploy --insert insert.xml source.war newsrc.war 
+```
+
+Note that the contents to be inserted has to be fully formed XML document. For the above example this needs wrapping the contents inside these elements:
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app>
+   <!-- insert some elements here -->
+</web-app>
+```
 
 # Web application configuration
 
