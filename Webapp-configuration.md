@@ -198,6 +198,7 @@ Tunable | Type | Since version | Meaning
 `reviewPattern` | String | XXX | regular expression pattern to extract architecture review case identification which will be appended to the URL in `reviewPage`.
 `pluginDirectory` | String | XXX | absolute path of [authorization framework](https://github.com/oracle/opengrok/wiki/Authorization) plugin directory
 `allowLeadingWildcard` | boolean | XXX | If set to `true`, allow queries to start with wildcards (e.g. `*` or `?`).
+`authorizationWatchdogEnabled` | boolean | XXX | If set to `true`, observe changes to the authorization plugin directory and reload plugins if there was any change.
 
 # Optional setup of security manager for Tomcat
 
