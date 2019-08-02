@@ -5,7 +5,6 @@ This is a list of the most common configuration options with their defaults whic
 Tunable | Type | Since version | Meaning
 --------|------|---------------|--------
 `fetchHistoryWhenNotInCache` | boolean | XXX | avoid generating history for individual files when indexing. This prevents excess commands if the history log for top-level directory of a project cannot be retrieved for some reason (e.g. the command to get the history log fails) at the cost of not having history for given project available (if projects are enabled). This is specific to SCMs that can generate history for directories (e.g. Mercurial, Git, ...).
-`authorizationWatchdogEnabled` | boolean | XXX | If set to `true`, observe changes to the authorization plugin directory and reload plugins if there was any change.
 
 # Other Indexer configuration
 
