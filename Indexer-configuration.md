@@ -13,7 +13,7 @@ Tunable | Type | Since version | Meaning
 To make ctags recognize additional symbols/definitions/etc. it is possible to
 specify configuration file with extra configuration options for ctags.
 
-This can be done by using the `-o` option for `opengrok.jar`.
+This can be done by using the `-o` Indexer option.
 
 Sample configuration file for Solaris code base:
 
