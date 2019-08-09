@@ -87,3 +87,7 @@ Start profiler. Continue (Y/N)?
 2. Attach the NetBeans profiler from the menu: Profile -> Attach to External Process ... -> ... Already running local Java process.
 3. Continue the indexing run in the terminal by entering `Y`.
 4. After the run, NetBeans will present the analysis.
+
+## UI debugging
+
+To disable minification of JavaScript, add `debug=true` request parameter.
