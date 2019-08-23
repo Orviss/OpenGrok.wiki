@@ -215,7 +215,15 @@ Note that there are other ways how to make the read-only configuration to be put
 
 # Test
 
-Once the indexer completes its work and sends the new configuration to the web application, the authorization configuration will be put into effect. We can test using both web UI and also the RESTful API. Let's use the latter to see if it works. Firstly, we will need [base 64](https://en.wikipedia.org/wiki/Base64) encoded username and password since this is how HTTP Basic authentication works:
+Once the indexer completes its work and sends the new configuration to the web application, the authorization configuration will be put into effect. We can test using both web UI and also the RESTful API.
+
+## Using web UI
+
+For example in Firefox, open new _Private window_, enter user credentials and check the list of projects on the index page of the web application.
+
+## Using RESTful API
+
+We will need [base 64](https://en.wikipedia.org/wiki/Base64) encoded username and password since this is how HTTP Basic authentication works:
 
 ```
 $ python3
