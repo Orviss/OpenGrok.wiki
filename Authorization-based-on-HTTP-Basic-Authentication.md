@@ -187,6 +187,10 @@ Note that the first plugin in the stack was defined to use the `HttpBasicAuthHea
 
 Of course, this can be made more sophisticated using [project groups](https://github.com/oracle/opengrok/wiki/Project-groups). A combination of `forProjects` and `forGroups` properties can be used, making this truly flexible, not mentioning the possibility of adding more plugins or sub-stacks to the stack.
 
+# Deploy
+
+If you have not deployed the web application before, do it now. See https://github.com/oracle/opengrok/wiki/How-to-setup-OpenGrok#step2---deploy-the-web-application for more info.
+
 # Index
 
 Now run the Indexer. It is necessary to use the `-R` option with authorization stack configuration. For example:
