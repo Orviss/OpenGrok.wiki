@@ -27,8 +27,8 @@ For purpose of this example add these lines to the file inside the element `<tom
               xsi:schemaLocation="http://tomcat.apache.org/xml tomcat-users.xsd"
               version="1.0">
 
-  <user username="foo" password="bar" roles="tomcat,manager-script"/>
-  <user username="bar" password="foo" roles="tomcat,manager-script"/>
+  <user username="foo" password="foo" roles="tomcat,manager-script"/>
+  <user username="bar" password="bar" roles="tomcat,manager-script"/>
   <user username="root" password="root" roles="tomcat,manager-script"/>
 </tomcat-users>
 ```
@@ -218,6 +218,7 @@ Note that there are other ways how to make the read-only configuration to be put
 
 At the end of the Indexer run, the web application will reload its configuration and the authorization stack will be put into effect. In the log file (e.g. `catalina.out` in Tomcat) the log entries will look like so:
 ```
+
 ```
 
 # Test
