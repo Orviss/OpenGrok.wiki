@@ -112,7 +112,7 @@ Now let's save the following into `/opengrok/etc/readonly-configuration.xml`:
  <object class="org.opengrok.indexer.configuration.Configuration" id="Configuration0">
 
   <void property="pluginDirectory">
-   <string>/opengrok/dist/share/lib/auth/plugins</string>
+   <string>/opengrok/dist/share/lib</string>
   </void>
 
   <void property="pluginStack">
@@ -196,7 +196,7 @@ If you have not deployed the web application before, do it now. See https://gith
 
 # Index
 
-Now run the Indexer. It is necessary to use the `-R` option with authorization stack configuration. For example:
+Now run the Indexer. It is necessary to use the `-R` option with authorization stack configuration. For example the Indexer options will be:
 ```
 -s
 /opengrok/src
@@ -215,6 +215,10 @@ http://localhost:8080/source
 ```
 
 Note that there are other ways how to make the read-only configuration to be put into effect without running the indexer. This was used just for simplicity. That said, keep in mind that the indexer has to be run with the `-R` option every time, unless use the [project centric](https://github.com/oracle/opengrok/wiki/Per-project-management) workflow using [repository synchronization scripts](https://github.com/oracle/opengrok/wiki/Repository-synchronization).
+
+At the end of the Indexer run, the web application will reload its configuration and the authorization stack will be put into effect. In the log file (e.g. `catalina.out` in Tomcat) the log entries will look like so:
+```
+```
 
 # Test
 
