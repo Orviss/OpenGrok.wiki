@@ -2,11 +2,12 @@ This is an example of how to use the [Authorization framework](https://github.co
 
 # Assumptions
 
-For this demonstration, we will need to have two projects defined - `foo` and `bar`, both containing a file with some of the content common. Let's assume the source root is the `/var/opengrok/src` directory:
+For this demonstration, we will need to have two projects defined - `foo` and `bar`, both containing a file with some of the content common. We will assume the same directory structure as described on https://github.com/opengrok/opengrok/wiki/How-to-setup-OpenGrok, i.e. the source root will be the `/opengrok/src` directory:
 ```
-mkdir /var/opengrok/src/{foo,bar}
-echo greenparrot > /var/opengrok/src/foo/data.txt
-echo greenparrot > /var/opengrok/src/bar/data.txt
+mkdir /opengrok/src/{foo,bar}
+cd /opengrok/src
+echo greenparrot > foo/data.txt
+echo greenparrot > bar/data.txt
 ```
 
 # Setting up Tomcat
@@ -94,24 +95,24 @@ Note that the contents to be inserted has to be fully formed XML document. For t
 It is necessary to configure these:
   - plugin directory path: this is where `plugins.jar` file as found in the distribution archive needs to be placed
   - authorization stack(s)
-  - whitelists: we are going to use an authorization plugin that is going to check the users against a whitelist to see if they are authorized to view given project(s). In this case the whitelists are stored in the `/var/opengrok/etc` directory. The whitelist is simple text file where each line is a user name.
+  - whitelists: we are going to use an authorization plugin that is going to check the users against a whitelist to see if they are authorized to view given project(s). In this case the whitelists are stored in the `/opengrok/etc` directory. The whitelist is simple text file where each line is a user name.
 
 Create the whitelists:
 ```
-echo foo > /var/opengrok/etc/foo-whitelist.txt
-echo root >> /var/opengrok/etc/foo-whitelist.txt
-echo bar > /var/opengrok/etc/bar-whitelist.txt
-echo root >> /var/opengrok/etc/bar-whitelist.txt
+echo foo > /opengrok/etc/foo-whitelist.txt
+echo root >> /opengrok/etc/foo-whitelist.txt
+echo bar > /opengrok/etc/bar-whitelist.txt
+echo root >> /opengrok/etc/bar-whitelist.txt
 ```
 
-Now let's save the following into `/var/opengrok/etc/readonly-configuration.xml`:
+Now let's save the following into `/opengrok/etc/readonly-configuration.xml`:
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <java version="1.8.0_60" class="java.beans.XMLDecoder">
  <object class="org.opengrok.indexer.configuration.Configuration" id="Configuration0">
 
   <void property="pluginDirectory">
-   <string>/var/opengrok/share/auth/plugins</string>
+   <string>/opengrok/dist/share/lib/auth/plugins</string>
   </void>
 
   <void property="pluginStack">
@@ -150,7 +151,7 @@ Now let's save the following into `/var/opengrok/etc/readonly-configuration.xml`
                     <void property="setup">
                         <void method="put">
                              <string>file</string>
-                             <string>/var/opengrok/etc/foo-whitelist.txt</string>
+                             <string>/opengrok/etc/foo-whitelist.txt</string>
                         </void>
                     </void>
                 </object>
@@ -172,7 +173,7 @@ Now let's save the following into `/var/opengrok/etc/readonly-configuration.xml`
                     <void property="setup">
                         <void method="put">
                              <string>file</string>
-                             <string>/var/opengrok/etc/bar-whitelist.txt</string>
+                             <string>/opengrok/etc/bar-whitelist.txt</string>
                         </void>
                     </void>
                 </object>
@@ -182,6 +183,8 @@ Now let's save the following into `/var/opengrok/etc/readonly-configuration.xml`
  </object>
 </java>
 ```
+
+The directory with authorization plugins is set to `/opengrok/dist/share/lib/auth/plugins`. Again, this is assuming the directory structure from https://github.com/opengrok/opengrok/wiki/How-to-setup-OpenGrok. This directory can contain both extracted plugin classes (in the respective directory structure) and JAR files with authorization plugins. In this case, the extracted distribution has a single `plugins.jar` file in the plugin directory.
 
 Note that the first plugin in the stack was defined to use the `HttpBasicAuthHeaderDecoder`. This decoder converts the data from the HTTP Authorization header produced by Tomcat into an attribute carrying the user name in the request so that is available to other plugins down the stack.
 
@@ -196,17 +199,17 @@ If you have not deployed the web application before, do it now. See https://gith
 Now run the Indexer. It is necessary to use the `-R` option with authorization stack configuration. For example:
 ```
 -s
-/var/opengrok/src
+/opengrok/src
 -d
-/var/opengrok/data
+/opengrok/data
 -P
 -H
 -S
 -G
 -R
-/var/opengrok/etc/readonly_configuration.xml
+/opengrok/etc/readonly_configuration.xml
 -W
-/var/opengrok/etc/configuration.xml
+/opengrok/etc/configuration.xml
 -U
 http://localhost:8080/source
 ```
