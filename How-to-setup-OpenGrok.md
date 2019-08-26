@@ -18,6 +18,26 @@ After unpacking the binaries to your target directory, the index needs to be cre
 
 See https://github.com/OpenGrok/platform for OS specific integration.
 
+# Downloading the distribution tar ball and setting up directory structure
+
+First, download the latest version from https://github.com/oracle/opengrok/releases
+
+To make everything tidy, we will store everything under the `/opengrok` directory. We will prepare the ground like so:
+```
+mkdir /opengrok/{src,data,dist,etc}
+```
+
+Unpack (assumes GNU tar) the release tarball as follows:
+
+```bash
+tar -C /opengrok/dist --strip-components=1 -xzf opengrok-X.Y.Z.tar.gz
+```
+
+Copy the logging configuration:
+```
+cp /opengrok/dist/doc/logging.properties /opengrok/etc
+```
+
 # Creating the index
 
 The data to be indexed should be stored in a directory called **source root**. Each subdirectory under this directory is called **project** (projects can be disabled but let's leave this detail aside for now) and usually contains checkout of a **repository** (or it's branch, version, ...) sources. Each project can have multiple repositories.
@@ -36,13 +56,13 @@ The index data will be created under directory called **data root**.
 
 Input data should be available locally for OpenGrok to work efficiently since indexing is pretty I/O intensive. No changes are required to your source tree. If the code is under CVS or SVN, OpenGrok requires the '''checked out source''' tree under source root.
 
-The source root directory needs to be created first, e.g. on Unix: `mkdir -p /var/opengrok/src`
+The source root directory needs to be created first. We did that above.
 
 The indexer assumes the input data is stored in the UTF-8 encoding (ASCII works therefore too).
 
 For example, to add 2 sample code checkouts using the default source root on Unix system:
 ```shell
-cd /var/opengrok/src
+cd /opengrok/src
 
 # use one of the training modules at GitHub as an example small app.      
 git clone git@github.com:githubtraining/hellogitworld.git
@@ -89,14 +109,18 @@ After application server unpacks the War file, it will search for the `WEB-INF/w
     <context-param>
         <description>Full path to the configuration file where OpenGrok can read its configuration</description>
         <param-name>CONFIGURATION</param-name>
-        <param-value>/var/opengrok/etc/configuration.xml</param-value>
+        <param-value>/opengrok/etc/configuration.xml</param-value>
     </context-param>
 ...
 ```
 
-This is where the web application will read the configuration from. The default value is `/var/opengrok/etc/configuration.xml` (notice that in the above example non-default path was used). This configuration file is created by the indexer when using the `-W` option and the web application reads the file on startup - this is a way how to make the configuration persistent.
+This is where the web application will read the configuration from. The default value is `/opengrok/etc/configuration.xml` (notice that in the above example non-default path was used). This configuration file is created by the indexer when using the `-W` option and the web application reads the file on startup - this is a way how to make the configuration persistent.
 
-If you happen to be using the Python tools distributed with OpenGrok, you can use the `opengrok-deploy` script to perform the copying of the War file while optionally changing the `CONFIGURATION` value if the configuration file is stored in non-default location.
+If you happen to be using the Python tools distributed with OpenGrok, you can use the `opengrok-deploy` script to perform the copying of the War file while optionally changing the `CONFIGURATION` value if the configuration file is stored in non-default location. In this case it is (the default is `/var/opengrok/etc/configuration.xml`), so we can run it like so:
+```
+opengrok-deploy -c /opengrok/etc/configuration.xml \
+    /opengrok/dist/lib/source.war /var/lib/tomcat8/webapps
+```
 
 Note that the web application needs to be able to access the files under both data and source root, so make sure file level permissions are set appropriately (this is even more true when running under SELinux or such).
 
@@ -113,40 +137,35 @@ This step consists of these operations:
   - let the indexer generate the configuration file
   - notify the web application that new index is available
 
-For the indexing step, the directories that store the output data need to be created first, e.g. for Unix system: `mkdir -p /var/opengrok/{data,etc}`
+For the indexing step, the directories that store the output data need to be created first, we did that above.
 
 The initial indexing can take a lot of time - for large code bases (meaning both amount of source code and history) it can take many hours. Subsequent indexing will be much faster as it is incremental.
 
-To run the indexer you will need the `opengrok.jar` file that is found in the release `tar.gz` file plus all the libraries found therein. For example, unpack (assumes GNU tar) the release tarball as follows:
+To run the indexer you will need the `opengrok.jar` file that is found in the release `tar.gz` file plus all the libraries found therein.
 
-```bash
-mkdir -p /opengrok/dist &&
-    tar -C /opengrok/dist --strip-components=1 -xzf opengrok-X.Y.Z.tar.gz
-```
-
-and then the indexer can be run either using `opengrok.jar` directly:
+The indexer can be run either using `opengrok.jar` directly:
 
 ```
-java -Djava.util.logging.config.file=/var/opengrok/logging.properties \
+java -Djava.util.logging.config.file=/opengrok/etc/logging.properties \
     -jar /opengrok/dist/lib/opengrok.jar \
     -c /path/to/universal/ctags \
-    -s /var/opengrok/src -d /var/opengrok/data -H -P -S -G \
-    -W /var/opengrok/etc/configuration.xml -U http://localhost:8080/source
+    -s /opengrok/src -d /opengrok/data -H -P -S -G \
+    -W /opengrok/etc/configuration.xml -U http://localhost:8080/source
 ```
 or using the `opengrok-indexer` wrapper like so:
 ```
-opengrok-indexer -J=-Djava.util.logging.config.file=/var/opengrok/logging.properties \
+opengrok-indexer -J=-Djava.util.logging.config.file=/opengrok/etc/logging.properties \
     -a /opengrok/dist/lib/opengrok.jar -- \
     -c /path/to/universal/ctags \
-    -s /var/opengrok/src -d /var/opengrok/data -H -P -S -G \
-    -W /var/opengrok/etc/configuration.xml -U http://localhost:8080/source
+    -s /opengrok/src -d /opengrok/data -H -P -S -G \
+    -W /opengrok/etc/configuration.xml -U http://localhost:8080/source
 ```
 
 Notice how the indexer arguments in both commands are the same. The `opengrok-indexer` script will merely find the Java executable and run it.
 
 At the end of the indexing the indexer automatically attempts to upload newly generated configuration to the web application. Until this is done, the web application will display the old state. The indexer needs to know where to upload the configuration to - this is what the `-U` option is there for. The URI supplied by this option needs to match the location where the web application was deployed to, e.g. for War file called `source.war` the URI will be `http://localhost:PORT_NUMBER/source`.
 
-The above will use `/var/opengrok/src` as source root, `/var/opengrok/data` as data root. The configuration will be written to `/var/opengrok/etc/configuration.xml` and sent to the web application (via the URL passed to the `-U` option) at the end of the indexing. The location of the configuration file needs to match the configuration location in the `web.xml` file (see the Deploy section above).
+The above will use `/opengrok/src` as source root, `/opengrok/data` as data root. The configuration will be written to `/opengrok/etc/configuration.xml` and sent to the web application (via the URL passed to the `-U` option) at the end of the indexing. The location of the configuration file needs to match the configuration location in the `web.xml` file (see the Deploy section above).
 
 Run the command with `-h` to get more information about the options, i.e.:
 ```
