@@ -144,12 +144,12 @@ The initial indexing can take a lot of time - for large code bases (meaning both
 
 To run the indexer you will need the `opengrok.jar` file that is found in the release `tar.gz` file plus all the libraries found therein.
 
-The indexer can be run either using `opengrok.jar` directly:
+The indexer can be run either using `opengrok.jar` directly (assuming Universtal ctags binary is installed to `/usr/local/bin/ctags`):
 
 ```
 java -Djava.util.logging.config.file=/opengrok/etc/logging.properties \
     -jar /opengrok/dist/lib/opengrok.jar \
-    -c /path/to/universal/ctags \
+    -c /usr/local/bin/ctags \
     -s /opengrok/src -d /opengrok/data -H -P -S -G \
     -W /opengrok/etc/configuration.xml -U http://localhost:8080/source
 ```
@@ -157,7 +157,7 @@ or using the `opengrok-indexer` wrapper like so:
 ```
 opengrok-indexer -J=-Djava.util.logging.config.file=/opengrok/etc/logging.properties \
     -a /opengrok/dist/lib/opengrok.jar -- \
-    -c /path/to/universal/ctags \
+    -c /usr/local/bin/ctags \
     -s /opengrok/src -d /opengrok/data -H -P -S -G \
     -W /opengrok/etc/configuration.xml -U http://localhost:8080/source
 ```
