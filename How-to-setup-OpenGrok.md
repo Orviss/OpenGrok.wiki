@@ -65,10 +65,10 @@ For example, to add 2 sample code checkouts using the default source root on Uni
 cd /opengrok/src
 
 # use one of the training modules at GitHub as an example small app.      
-git clone git@github.com:githubtraining/hellogitworld.git
+git clone https://github.com/githubtraining/hellogitworld.git
 
-# use Git as an example large app
-git clone git@github.com:git/git.git
+# use OpenGrok as an example large app
+git clone https://github.com/OpenGrok/OpenGrok
 ```
 
 These 2 directories will be treated as projects if the indexer is run with projects enabled (the `-P` option), otherwise the data will be treated as a whole.
