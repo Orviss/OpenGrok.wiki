@@ -251,18 +251,18 @@ Python 3.6.8 (default, Jan 14 2019, 11:02:34)
 [GCC 8.0.1 20180414 (experimental) [trunk revision 259383]] on linux
 Type "help", "copyright", "credits" or "license" for more information.
 >>> import base64
->>> base64.encodestring(b"bar:foo")
-b'YmFyOmZvbw==\n'
+>>> base64.encodestring(b"foo:foo")
+b'Zm9vOmZvbw==\n'
 >>> base64.encodestring(b"root:root")
 b'cm9vdDpyb290\n'
->>> base64.encodestring(b"foo:bar")
-b'Zm9vOmJhcg==\n'
+>>> base64.encodestring(b"bar:bar")
+b'YmFyOmJhcg==\n'
 ```
 
 Then we can use these to perform the queries. The `foo` and `bar` projects were deliberately set to contain a file called `data.txt` with the same content (string `greenparrot`) so let's see if the authorization stack works:
 ```
 # try user foo
-$ curl -H 'Authorization: Basic Zm9vOmJhcg==' -s 'http://10.x.y.z:8080/source/api/v1/search?full=greenparrot' | jq
+$ curl -H 'Authorization: Basic Zm9vOmZvbw==' -s 'http://10.x.y.z:8080/source/api/v1/search?full=greenparrot' | jq
 {
   "time": 38,
   "resultCount": 1,
@@ -278,7 +278,7 @@ $ curl -H 'Authorization: Basic Zm9vOmJhcg==' -s 'http://10.x.y.z:8080/source/ap
   }
 }
 # try user bar
-$ curl -H 'Authorization: Basic YmFyOmZvbw==' -s 'http://10.x.y.z:8080/source/api/v1/search?full=greenparrot' | jq
+$ curl -H 'Authorization: Basic YmFyOmJhcg==' -s 'http://10.x.y.z:8080/source/api/v1/search?full=greenparrot' | jq
 {
   "time": 74,
   "resultCount": 1,
