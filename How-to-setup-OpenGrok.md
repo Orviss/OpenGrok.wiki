@@ -147,7 +147,8 @@ To run the indexer you will need the `opengrok.jar` file that is found in the re
 The indexer can be run either using `opengrok.jar` directly (assuming Universtal ctags binary is installed to `/usr/local/bin/ctags`):
 
 ```
-java -Djava.util.logging.config.file=/opengrok/etc/logging.properties \
+java \
+    -Djava.util.logging.config.file=/opengrok/etc/logging.properties \
     -jar /opengrok/dist/lib/opengrok.jar \
     -c /usr/local/bin/ctags \
     -s /opengrok/src -d /opengrok/data -H -P -S -G \
@@ -155,7 +156,8 @@ java -Djava.util.logging.config.file=/opengrok/etc/logging.properties \
 ```
 or using the `opengrok-indexer` wrapper like so:
 ```
-opengrok-indexer -J=-Djava.util.logging.config.file=/opengrok/etc/logging.properties \
+opengrok-indexer \
+    -J=-Djava.util.logging.config.file=/opengrok/etc/logging.properties \
     -a /opengrok/dist/lib/opengrok.jar -- \
     -c /usr/local/bin/ctags \
     -s /opengrok/src -d /opengrok/data -H -P -S -G \
