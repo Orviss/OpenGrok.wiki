@@ -37,6 +37,7 @@ Copy the logging configuration:
 ```
 cp /opengrok/dist/doc/logging.properties /opengrok/etc
 ```
+Now is is also good time to ensure the web application can read from and indexer can write to certain directories. The indexer will need to write to `/opengrok/data` and the web application will need to be able to read from `/opengrok/{src,etc,data}`.
 
 # Creating the index
 
