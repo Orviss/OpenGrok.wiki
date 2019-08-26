@@ -24,7 +24,7 @@ First, download the latest version from https://github.com/oracle/opengrok/relea
 
 To make everything tidy, we will store everything under the `/opengrok` directory. We will prepare the ground like so:
 ```
-mkdir /opengrok/{src,data,dist,etc}
+mkdir /opengrok/{src,data,dist,etc,log}
 ```
 
 Unpack (assumes GNU tar) the release tarball as follows:
@@ -37,7 +37,21 @@ Copy the logging configuration:
 ```
 cp /opengrok/dist/doc/logging.properties /opengrok/etc
 ```
-Now is is also good time to ensure the web application can read from and indexer can write to certain directories. The indexer will need to write to `/opengrok/data` and the web application will need to be able to read from `/opengrok/{src,etc,data}`.
+The stock logging configuration should be customized, in this case we would like to store all logs under the `/opengrok/logs` directory so the contents of the file will look like this:
+```
+handlers= java.util.logging.FileHandler
+
+java.util.logging.FileHandler.pattern = /opengrok/log/opengrok%g.%u.log
+java.util.logging.FileHandler.append = false
+java.util.logging.FileHandler.limit = 0
+java.util.logging.FileHandler.count = 30
+java.util.logging.FileHandler.formatter = org.opengrok.indexer.logger.formatter.SimpleFileLogFormatter
+
+java.util.logging.ConsoleHandler.level = WARNING
+java.util.logging.ConsoleHandler.formatter = org.opengrok.indexer.logger.formatter.SimpleFileLogFormatter
+```
+
+Now is is also good time to ensure the web application can read from and indexer can write to certain directories. The indexer will need to write to `/opengrok/{data,log}` and the web application will need to be able to read from `/opengrok/{src,etc,data}`.
 
 # Creating the index
 
