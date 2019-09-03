@@ -4,10 +4,66 @@ The [authorization framework](https://github.com/oracle/opengrok/wiki/Authorizat
 
 ## UserPlugin
 
+The `UserPlugin` constructs a `User` object and sets it as a request attribute. This object can be then used by other plugins down the stack. The object is constructed using properties of the request, namely its attributes and/or HTTP headers. The `User` object has 2 main properties: `id` and `username`. The can be expanded by other plugins using `%guid%` and `%username%`, respectively.
 
 ### Decoders
 
+Name | Purpose
+--- | ---
+`UserPrincipalDecoder` | uses `getRemoteUser()` Java EE API to retrieve information about the user. This works for example for the HTTP Basic authentication.
+`MellonHeaderDecoder` | decodes `mod_mellon` HTTP headers, namely `MELLON_email` (`id`) and `MELLON_username` (`username`)
+`OSSOHeaderDecoder` | decodes Oracle SSO HTTP headers, namely `osso-subscriber-dn` (`username`) and `osso-user-guid` (`id`)
+
+### Example configuration
+
+```xml
+            <void method="add">
+                <object class="org.opengrok.indexer.authorization.AuthorizationPlugin">
+                    <void property="name">
+                        <string>opengrok.auth.plugin.UserPlugin</string>
+                    </void>
+                    <void property="flag">
+                        <string>REQUISITE</string>
+                    </void>
+                    <void property="setup">
+                        <void method="put">
+                             <string>decoder</string>
+                             <string>opengrok.auth.plugin.decoders.MellonHeaderDecoder</string>
+                        </void>
+                    </void>
+                </object>
+            </void>
+```
+
 ## UserWhiteListPlugin
+
+Checks `username` of the `User` object against a whitelist stored in text file (one username per line). This plugin depends on the `UserPlugin` (which sets the `User` object as a request attribute) so it needs to be in the stack below.
+
+### Example configuration
+
+```xml
+<void method="add">
+                <object class="org.opengrok.indexer.authorization.AuthorizationPlugin">
+                    <void property="forProjects">
+                            <void method="add">
+                                <string>foo</string>
+                            </void>
+                    </void>
+                    <void property="name">
+                        <string>opengrok.auth.plugin.UserWhiteListPlugin</string>
+                    </void>
+                    <void property="flag">
+                        <string>REQUIRED</string>
+                    </void>
+                    <void property="setup">
+                        <void method="put">
+                             <string>file</string>
+                             <string>/opengrok/etc/foo-whitelist.txt</string>
+                        </void>
+                    </void>
+                </object>
+            </void>
+```
 
 # LDAP plugins
 
