@@ -12,6 +12,8 @@ OpenGrok distribution contains set of various plugins that can be used for vario
 
 Fully working example on how to use the authorization framework combined with HTTP Basic authentication provided by Tomcat is [here](https://github.com/oracle/opengrok/wiki/Authorization-based-on-HTTP-Basic-Authentication).
 
+The documentation of built-in plugins is on https://github.com/oracle/opengrok/wiki/Authorization-plugins
+
 ## Configuration
 
 You can configure:
