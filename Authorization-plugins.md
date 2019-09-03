@@ -65,11 +65,16 @@ Checks `username` of the `User` object against a whitelist stored in text file (
             </void>
 ```
 
+---
+
 # LDAP plugins
+
+Each of the LDAP plugins performs a query to LDAP server to determine whether to allow the request.
 
 ## LDAP setup
 
 All LDAP plugins can use distinct LDAP server configuration. The configuration is put info effect by using the `setup` property, for example:
+
 ```xml
         <void property="setup">
             <void method="put">
@@ -159,6 +164,42 @@ connectTimeout | milisecond | per server connect timeout
 The handy thing about the setup is that it can be placed right underneath the `pluginStack` definition, so that it can be shared by all LDAP plugins.
 
 ## LdapUserPlugin
+
+Uses the information stored in the request by the `UserPlugin` and performs LDAP lookup to construct `LdapUser` object and stores the object as session attribute (to provide caching in order to limit the queries to LDAP servers). The other LDAP plugins can then use the DN and LDAP attributes stored in the object.
+
+Properties:
+
+Name | Description
+--- | ---
+`filter` | the LDAP filter to use when looking up the LDAP object. It is important to specify the filter so that it matches one LDAP object only. The filter can use attributes of the `User` object, namely its `id` and `username`.
+`attributes` | comma separated list of LDAP attributes to lookup and store in the `LdapUser` object
+`instance` (optional, default empty) | instance number of the plugin. This provides naming of the session attribute so that other LDAP plugins can reference particular `LdapUser` object (e.g. from certain server).
+`useDN` (optional, default `false`) | whether to treat the `username` property of the `User` object as DN when looking up the LDAP object. This is handy in case the Identity server supplies this, e.g. useful when using `OSSOHeaderDecoder`.
+
+### Example configuration
+
+```xml
+            <void method="add">
+                <object class="org.opengrok.indexer.authorization.AuthorizationPlugin">
+                    <void property="name">
+                        <string>opengrok.auth.plugin.LdapUserPlugin</string>
+                    </void>
+                    <void property="flag">
+                        <string>REQUISITE</string>
+                    </void>
+                    <void property="setup">
+                        <void method="put">
+                            <string>filter</string>
+                            <string>(&amp;(objectclass=person)(mail=%guid%)(uid=%username%))</string>
+                        </void>
+                        <void method="put">
+                             <string>attributes</string>
+                             <string>mail,uid</string>
+                        </void>
+                    </void>
+                </object>
+            </void>
+```
 
 ## LdapAttrPlugin
 
