@@ -203,4 +203,70 @@ Name | Description
 
 ## LdapAttrPlugin
 
+Performs a check of LDAP attribute against a whitelist. It relies on the `LdapUser` object to be present in the session because it uses the DN of the user to perform the lookup (to avoid unnecessary traversal of LDAP directory tree).
+
+### Example configuration
+
+```xml
+    <void method="add">                                                         
+        <object class="org.opengrok.indexer.authorization.AuthorizationPlugin"> 
+            <void property="name">                                              
+                <string>opengrok.auth.plugin.LdapAttrPlugin</string>            
+            </void>                                                             
+            <void property="flag">                                              
+                <string>SUFFICIENT</string>                                     
+            </void>                                                             
+            <void property="setup">                                             
+                <void method="put">                                             
+                    <string>attribute</string>                                  
+                    <string>mail</string>                                       
+                </void>                                                         
+                <void method="put">                                             
+                    <string>file</string>                                       
+                    <string>/opengrok/auth/config/whitelists/foo-whitelist-mail.txt</string>
+                </void>                                                         
+            </void>                                                             
+        </object>                                                               
+    </void>
+```
+
 ## LdapFilterPlugin
+
+Uses LDAP filter to check whether the request should be allowed. If no object is found, the request is denied.
+
+Properties:
+
+Name | Description
+--- | ---
+`filter` | the LDAP filter to use when looking up the LDAP object. The filter can use attributes acquired by the `LdapUserPlugin` and `UserPlugin`.
+`instance` (optional, default empty) | which instance of `LdapUser` object to use
+
+### Example configuration
+
+In the following example notice these things:
+  - per plugin LDAP server configuration is used
+  - the filter expands the `uid` attribute from the `LdapUser` object
+  - some special characters need to be escaped in the filter string (`&` but not `*`) 
+
+```xml
+    <void method="add">                                                         
+        <object class="org.opengrok.indexer.authorization.AuthorizationPlugin"> 
+            <void property="name">                                              
+                <string>opengrok.auth.plugin.LdapFilterPlugin</string>          
+            </void>                                                             
+            <void property="flag">                                              
+                <string>REQUIRED</string>                                       
+            </void>                                                             
+            <void property="setup">                                             
+                <void method="put">                                             
+                    <string>configuration</string>                              
+                    <string>/opengrok/auth/config/ldap-plugin-config-foo.xml</string>
+                </void>                                                         
+                <void method="put">                                             
+                    <string>filter</string>                                     
+                    <string>(&amp;(objectclass=posixGroup)(cn=src*)(memberUid=%uid%))</string>
+                </void>                                                         
+            </void>                                                             
+        </object>                                                               
+    </void>
+```
