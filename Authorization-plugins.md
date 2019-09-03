@@ -4,6 +4,9 @@ The [authorization framework](https://github.com/oracle/opengrok/wiki/Authorizat
 
 ## UserPlugin
 
+
+### Decoders
+
 ## UserWhiteListPlugin
 
 # LDAP plugins
@@ -71,8 +74,31 @@ and the `ldap-plugin-config-corp.xml` file can have these contents:
 </java>
 ```
 
-Here is the list of properties:
-XXX
+Here is the list of top-level properties:
+
+property | Type/unit | Description
+--- | --- | ---
+interval | miliseconds | when the whole server pool is down, wait for this amount before trying again
+searchBase | string | LDAP search base
+webHooks | object | list of web hooks
+countLimit | integer | retry count of connect attempts
+connectTimeout | miliseconds | per server pool connect timeout
+searchTimeout | miliseconds | per server pool search timeout
+servers | object | list of LDAP servers
+
+List of `webHooks` properties:
+
+property | Type/unit | Description
+--- | --- | ---
+URI | string | URI to post HTTP request to
+content | string | the content of the request
+
+Server properties:
+
+property | Type/unit | Description
+--- | --- | ---
+name | string | URL of the server
+connectTimeout | milisecond | per server connect timeout
 
 The handy thing about the setup is that it can be placed right underneath the `pluginStack` definition, so that it can be shared by all LDAP plugins.
 
