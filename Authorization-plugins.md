@@ -246,7 +246,7 @@ Name | Description
 In the following example notice these things:
   - per plugin LDAP server configuration is used
   - the filter expands the `uid` attribute from the `LdapUser` object
-  - some special characters need to be escaped in the filter string (`&` but not `*`) 
+  - some special characters need to be HTML encoded in the filter string (`&` but not `*`) 
 
 ```xml
     <void method="add">                                                         
