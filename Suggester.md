@@ -98,6 +98,7 @@ Specifies the minimum number of characters that are needed for the suggester to 
 ### Allowed projects
 Specifies a set of projects for which the suggester should be enabled.
 - Property: `allowedProjects`
+- Type: set of strings
 - Default value: `null` (all allowed)
 
 ### Maximum projects
@@ -112,6 +113,7 @@ desired that the suggestions should only work for the \textit{full} field. OpenG
 private data and it is not desired to create suggester data structures for those fields. Therefore, only the main
 search fields are specified by default.
 - Property: `allowedFields`
+- Type: set of strings
 - Default value: `[full, defs, refs, path, hist, type]`
 
 ### Allow complex queries 
