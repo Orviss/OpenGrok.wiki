@@ -80,16 +80,19 @@ Configurable properties of the suggester configuration:
 ### Enabled 
 Specifies if the suggester is enabled. Some users might not want the suggester functionality.
 - Property: `enabled`
+- Type: `boolean`
 - Default value: `true`
 
 ### Maximum results
 Specifies how many results the suggester should return at maximum. 
 - Property: `maxResults`. 
+- Type: `int`
 - Default value: `10`
 
 ### Minimum characters 
 Specifies the minimum number of characters that are needed for the suggester to start looking for suggestions. More characters mean less possible candidates. It can significantly improve performance of the suggester.
 - Property: `minChars`
+- Type: `int`
 - Default value: `0`
 
 ### Allowed projects
@@ -100,6 +103,7 @@ Specifies a set of projects for which the suggester should be enabled.
 ### Maximum projects
 Specifies how many projects can be selected at the same time and the suggestions will work.
 - Property: `maxProjects`
+- Type: `int`
 - Default value: `Integer.MAX_VALUE` (unlimited)
 
 ### Allowed fields
@@ -113,27 +117,32 @@ search fields are specified by default.
 ### Allow complex queries 
 Specifies if the suggester should support complex queries. If set to `false` then only simple prefix lookups by using the WFST data structure will be performed.
 - Property: `allowComplexQueries`
+- Type: `boolean`
 - Default value: `true`
     
 ### Allow most popular
 Specifies if the most popular completion should be enabled.
 If set to `false` then it slightly increases the performance and there is no need for WFST rebuilds.
 - Property: `allowMostPopular`
+- Type: `boolean`
 - Default value: `true`
 
 ### Show scores
 Specifies if the scores should be displayed next to the suggestions
 - Property: `showScores`
+- Type: `boolean`
 - Default value: `false`
 
 ### Show projects 
 Specifies if the suggestions should show in which project the term was found. If there are multiple projects then showing all the names is not feasible; therefore, only the number of projects will be shown.
 - Property: `showProjects`
+- Type: `boolean`
 - Default value: `true`
 
 ### Show time 
 Specifies if the time it took the suggester to find the suggestions should be displayed.
 - Property: `showTime`
+- Type: `boolean`
 - Default value: `false`
 
 ### Rebuild cron config 
@@ -145,15 +154,18 @@ The value must be in the Unix cron format
 ### Build Termination Time in Seconds 
 Specifies after how much time the suggester should kill the threads that build the suggester data structures. Slow machines should specify more time. This option is mainly here to prevent the suggester to hang in the initialization.
 - Property: `buildTerminationTime`
+- Type: `int`
 - Default value: `1800` (30 minutes)
     
 ### Time threshold
 Specifies a time threshold for suggestions in milliseconds.
 If the computation exceeds this time, it will be stopped and partial results will be returned.
 - Property: `timeThreshold`
+- Type: `int`
 - Default value: `2000` (2 seconds)
 
 ### Rebuild thread pool size
 Specifies size of the thread pool used for rebuilding suggester data in terms of percentage of online CPUs in the system.
 - Property: `rebuildThreadPoolSizeInNcpuPercent`
+- Type: `int`
 - Default value: `80` (80%)
