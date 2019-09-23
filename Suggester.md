@@ -149,6 +149,7 @@ Specifies if the time it took the suggester to find the suggestions should be di
 Specifies how often should the suggester rebuild the WFST data structures.
 The value must be in the Unix cron format
 - Property: `rebuildCronConfig`
+- Type: `string`
 - Default value: `0 0 * * *` (every day at midnight)
     
 ### Build Termination Time in Seconds 
