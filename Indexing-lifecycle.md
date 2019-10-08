@@ -8,4 +8,4 @@ Just install the new version (and deploy the web application), add/change indexe
 
 # Indexing across major releases
 
-This usually means that index version changed which means the data need to be reindexed from scratch. To do so, delete everything under data root and run the indexer. Usually, this is costly operation in terms of time.
+This usually means that index version changed which means the data need to be reindexed from scratch. To do so, delete everything under data root and run the indexer. Usually, this is costly operation in terms of time so it is recommended to use file system snapshotting/cloning capabilities to run this process in the background to avoid service downtime.
