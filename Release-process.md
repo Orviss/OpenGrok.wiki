@@ -1,13 +1,8 @@
 This page is meant for OpenGrok developers.
 
-# Semantic versioning (sic)
+# Semantic versioning
 
-In overall, the regular expression pattern will be something like `\d+\.\d+(\.\d+|\-rc\d+)`.
-
-Specifically:
-  - x.y: major release, usually requires reindex from scratch
-  - x.y.z: minor release
-  - x.y-rcZ: release candidate, may require reindex from scratch
+The version string is in the form of x.y.z. If y changes, this is considered major release, usually requires reindex from scratch. If only z changes, just redeploy new web application and keep going.
 
 # Release criteria
 
@@ -25,7 +20,7 @@ The below steps are common for both pre-release and final release:
 
 1. check that latest build passes tests, test code coverage is above given threshold
 
-   If extra care is needed (final release, significant changes since the last release, etc.), consider checking the following:
+   If extra care is needed (significant changes since the last release, etc.), consider checking the following:
    - index fairly large code base, ideally multiple projects
    - deploy webapp
    - check UI:
@@ -54,4 +49,4 @@ The below steps are common for both pre-release and final release:
 1. Send announcement to opengrok-users@yahoogroups.com
    (the #opengrok Slack channel should receive the release info automatically thanks to Github hooks)
 
-   If this is final release, update https://en.wikipedia.org/wiki/OpenGrok
+   If this is major release, update https://en.wikipedia.org/wiki/OpenGrok
