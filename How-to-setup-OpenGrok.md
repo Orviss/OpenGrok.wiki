@@ -213,3 +213,5 @@ The index needs to be kept consistent with the data being indexed. Also, the dat
 Ideally, the time window between the data being changed on disk and reindex done should be kept to minimum otherwise strange artifacts may appear when searching/browsing.
 
 For syncing repository data see https://github.com/oracle/opengrok/wiki/Repository-synchronization
+
+Also see https://github.com/oracle/opengrok/wiki/Indexing-lifecycle
