@@ -6,7 +6,9 @@ The version string is in the form of x.y.z. If y changes, this is considered maj
 
 # Release criteria
 
-Ideally, the following minimum criteria should be fulfilled before a new
+The release process uses continuous integration which means the code base should be ready to release any time.
+
+That said, Ideally, the following minimum criteria should be fulfilled before a new
 final (i.e. non-prerelease) version is released:
 
   - The overall code coverage must be at least 70%
