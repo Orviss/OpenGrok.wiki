@@ -1,4 +1,6 @@
-The versioning scheme used is x.y.z, where a change in y constitutes major release; if only z changes, this is minor release.
+The versioning scheme used is `x.y.z`, where a change in `y` constitutes major release; if only `z` changes, this is minor release.
+
+In general, it is recommended to run the latest releases. If extra care is needed, run `x.y.z-2` (or `x.y-1.latest-2` if `z` is 0).
 
 # Indexing across minor releases
 
