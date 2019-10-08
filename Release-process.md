@@ -1,3 +1,5 @@
+This page is meant for OpenGrok developers.
+
 # Semantic versioning (sic)
 
 In overall, the regular expression pattern will be something like `\d+\.\d+(\.\d+|\-rc\d+)`.
