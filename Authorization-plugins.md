@@ -240,6 +240,7 @@ Name | Description
 --- | ---
 `filter` | the LDAP filter to use when looking up the LDAP object. The filter can use attributes acquired by the `LdapUserPlugin` and `UserPlugin`.
 `instance` (optional, default empty) | which instance of `LdapUser` object to use
+`transforms` (optional, default null) | comma separated string transforms that will change the values replaced by the `%` wildcards, where each transform is name:value pair, allowed values: <code>toLowerCase</code> (convert string to lower case), <code>toUpperCase</code> (convert string to upper case)
 
 ### Example configuration
 
@@ -265,7 +266,11 @@ In the following example notice these things:
                 <void method="put">                                             
                     <string>filter</string>                                     
                     <string>(&amp;(objectclass=posixGroup)(cn=src*)(memberUid=%uid%))</string>
-                </void>                                                         
+                </void>
+                <void method="put">
+                    <string>transforms</string>
+                    <string>uid:toLowerCase</string> 
+                </void>                                   
             </void>                                                             
         </object>                                                               
     </void>
