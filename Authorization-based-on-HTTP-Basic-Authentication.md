@@ -1,4 +1,4 @@
-This is an example of how to use the [Authorization framework](https://github.com/oracle/opengrok/wiki/Authorization) with HTTP Basic authentication using the Tomcat application server.
+This is an example of how to use the [Authorization framework](https://github.com/oracle/opengrok/wiki/Authorization) with [HTTP Basic authentication](https://en.wikipedia.org/wiki/Basic_access_authentication) using the Tomcat application server.
 
 # Assumptions
 
