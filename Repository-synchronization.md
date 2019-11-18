@@ -224,3 +224,36 @@ If pre and post mirroring hooks are specified, they are run before and after pro
 ## Timeouts
 
 Both repository synchronization commands and hooks can have a timeout. By default there is no timeout, unless specified in the configuration file. There are global and per project timeouts, the latter overriding the former. For instance, in the above configuration file, the `userland` project overrides global hook timeout to 1 hour while inheriting the command timeout.
+
+## Disabled project handling
+
+It is possible to configure a command to be called/executed for disabled projects. Like with `opengrok-sync` this supports both RESTful API calls as well as command execution. This allows for instance to tag the disabled projects with Messages so they are annotated in the UI (set the duration to be less than mirroring/syncing period to avoid duplicating messages).
+
+The disabled command is configured globally and will vary based on project thanks to pattern substitution/append.
+
+Any failures in disabled command processing are logged and do not change the overall result of the mirroring command.
+
+Command examples:
+
+### API call:
+```yml
+disabled_command:                                                               
+  command:                                                                     
+    - http://localhost:8080/source/api/v1/messages                             
+    - POST                                                                     
+    - cssClass: info                                                           
+      duration: PT1M                                                           
+      tags: ['%PROJECT%']                                                      
+      text: disabled project                                                   
+projects:
+  foo:
+    disabled: true
+```
+### command exec:
+```yml
+disabled_command:                                                               
+  command: [cat]
+projects:
+  foo:
+    disabled: true
+```
