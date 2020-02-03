@@ -1,1 +1,1 @@
-![OpenGrok](https://oracle.github.io/opengrok/images/opengrok-logo.png)
+<div style="text-align:center"><img src="https://oracle.github.io/opengrok/images/opengrok-logo.png" /></div>
