@@ -1,1 +1,1 @@
-OpenGrok
+![OpenGrok](https://oracle.github.io/opengrok/images/opengrok-logo.png)
