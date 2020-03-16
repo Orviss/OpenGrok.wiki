@@ -57,8 +57,8 @@ For tomcat you can easily get this done by creating `$CATALINA_BASE/bin/setenv.s
 
 ```bash
 # cat $CATALINA_BASE/bin/setenv.sh
-# 64-bit Java
-JAVA_OPTS="$JAVA_OPTS -d64 -server"
+# For Solaris you might want to add -d64
+JAVA_OPTS="$JAVA_OPTS -server"
 
 # OpenGrok memory boost to cover all-project searches
 # (7 MB * 247 projects + 300 MB for cache should be enough)
