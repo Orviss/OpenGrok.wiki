@@ -24,9 +24,10 @@ DEFAULT_RAM_BUFFER_SIZE_MB = 16.0;
 running a 8GB 64 bit server JDK indexer with tuned docs flushing (assuming the indexer is being run from the Python wrapper. Otherwise pass the indexer options directly.):
 
   ```shell
-  $ opengrok-indexer -J=-Xmx8g -J=-d64 -J=-server --jar opengrok.jar -- \
+  $ opengrok-indexer -J=-Xmx8g -J=-server --jar opengrok.jar -- \
        -m 256 -s /source -d /data ...
   ```
+For Solaris you might want to use also `-J=-d64`
 
 ### Open File and processes hard and soft limits
 
