@@ -1,5 +1,7 @@
 This is an example of how to use the [Authorization framework](https://github.com/oracle/opengrok/wiki/Authorization) with [HTTP Basic authentication](https://en.wikipedia.org/wiki/Basic_access_authentication) using the Tomcat application server.
 
+As mentioned in the Authorization wiki, OpenGrok does not perform authentication, just authorization. The authentication step is to be performed by one of the layers above OpenGrok, e.g. application server, reverse proxy, etc.
+
 # Assumptions
 
 For this demonstration, we will need to have two projects defined - `foo` and `bar`, both containing a file with some of the content common. We will assume the same directory structure as described on https://github.com/opengrok/opengrok/wiki/How-to-setup-OpenGrok, i.e. the source root will be the `/opengrok/src` directory:
