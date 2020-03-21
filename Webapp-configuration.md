@@ -27,6 +27,8 @@ There are various files that can be placed under data root directory (e.g. `/var
   * `error_forbidden_include` -
     The contents of this file will be displayed as the error page when
     the user is forbidden to see a particular project with `HTTP 403` code.
+  * `http_header_include` -
+    The content of this file will be inserted into the `<head>` after `<script></script>`
 
 The directory where to find include files can be configured in the read-only configuration with the `includeRoot` property.
 
