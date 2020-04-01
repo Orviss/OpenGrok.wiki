@@ -13,9 +13,15 @@ Combine these procedures with the parallel processing tools (see [repository syn
 
 The following examples assume that OpenGrok install base is under the `/opengrok` directory.
 
+## Configuration backup
+
+The next sections start by suggesting to backup current configuration. This could be done by e.g. copying the `configuration.xml` (that is written by the indexer when using the `-W` indexer option) file aside, taking file-system snapshot of the directory the configuration is stored in etc.
+
+This is necessary as a prevention if something goes wrong.
+
 ## Adding and indexing a project
 
-- backup current config (this could be done by copying the `configuration.xml` file aside, taking file-system snapshot etc.)
+- backup current config
 - add the project data to a directory under the source root directory
   - this usually involves running VCS command such as `git clone`, extracting source code from an archive, etc.
 - perform any necessary authorization adjustments
