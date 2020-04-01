@@ -28,6 +28,10 @@ There are some design choices that need to be dealt with:
   - The indexer either has to discover projects and their repositories during the indexing preparation or it has to know them in advance.
   - The configuration file has to be written once a project was added or modified or indexed for the first time.
 
+Thus, when indexing newly added project, it is necessary to add it to the configuration first, then index it and lastly make the new configuration persistent.
+
+This page lists all the pieces and how to operate them.
+
 # Building blocks
 
 The following is assuming that the commands `opengrok-projadm`, `opengrok-groups` and `opengrok-config-merge` tools are in `PATH`. You can install these from the `opengrok-tools` python package available in the [release tarball](https://github.com/oracle/opengrok/wiki/How-to-setup-OpenGrok#step1---install-management-tools-optional).
