@@ -100,7 +100,7 @@ The `-R` indexer option can be used with the `opengrok-projadm` script to supply
 
 # opengrok-sync
 
-provides a way how to run a sequence of commands for a set of projects in parallel. Thus, it can be used to synchronize and reindex a project.
+provides a way how to run a sequence of commands for a set of projects in parallel. Thus, it can be used to [synchronize](https://github.com/oracle/opengrok/wiki/Repository-synchronization) and reindex a project.
 
 The script accepts the configuration either in JSON or YAML.
 
