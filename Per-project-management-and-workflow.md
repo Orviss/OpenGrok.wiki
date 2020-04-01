@@ -15,13 +15,23 @@ Combine these procedures with the parallel processing tools (see [repository syn
 
 The following examples assume that OpenGrok install base is under the `/opengrok` directory.
 
-## Configuration backup
+## Workflow
+
+TODO
+
+## Building blocks
+
+### Configuration backup
 
 The next sections start by suggesting to backup current configuration. This could be done by e.g. copying the `configuration.xml` (that is written by the indexer when using the `-W` indexer option) file aside, taking file-system snapshot of the directory the configuration is stored in etc.
 
 This is necessary as a prevention if something goes wrong.
 
-## Adding and indexing a project
+### Indexing a project
+
+TODO
+
+### Adding and indexing a project
 
 - backup current config
 - add the project data to a directory under the source root directory
@@ -41,7 +51,7 @@ This is necessary as a prevention if something goes wrong.
 - now it is possible to reindex the sync and reindex the project in a cycle 
 (see [repository synchronization](/OpenGrok/OpenGrok/wiki/Repository-synchronization#syncpy))
 
-## Deleting a project
+### Deleting a project
 
 - backup current config
 - delete the project from configuration (deletes project's index data and refreshes on disk configuration). The `-R` indexer option can be used to supply path to [read-only configuration](https://github.com/oracle/opengrok/wiki/Read-only-configuration) so that it is merged with current configuration.
