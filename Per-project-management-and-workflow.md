@@ -22,11 +22,11 @@ The following examples assume that OpenGrok install base is under the `/opengrok
 
 # Workflow
 
-It is possible to start from scratch or using OpenGrok instance that already indexes all projects in one go.
+It is possible to start from scratch or use OpenGrok instance that already indexes all projects in one go and convert it to index projects separately and in parallel.
 
-There are some design choices that need to be dealt with.
-
-The thing with indexer is that either it has to discover projects and their repositories during the indexing preparation or it has to know them in advance.
+There are some design choices that need to be dealt with:
+  - The indexer either has to discover projects and their repositories during the indexing preparation or it has to know them in advance.
+  - The configuration file has to be written once a project was added or modified or indexed for the first time.
 
 # Building blocks
 
