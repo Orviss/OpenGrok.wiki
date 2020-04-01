@@ -13,7 +13,7 @@ Combine these procedures with the parallel processing tools (see [repository syn
 
 The following examples assume that OpenGrok install base is under the `/opengrok` directory.
 
-## Adding project
+## Adding and indexing a project
 
 - backup current config (this could be done by copying the `configuration.xml` file aside, taking file-system snapshot etc.)
 - add the project data to a directory under the source root directory
@@ -24,9 +24,9 @@ The following examples assume that OpenGrok install base is under the `/opengrok
    opengrok-projadm -b /opengrok -a PROJECT
 ```
 - change any per-project settings (see [Web services](/OpenGrok/OpenGrok/wiki/Web-services#rest-api))
-- reindex
+- index the project
   - it is recommended to use the `opengrok-reindex-project` script (it downloads fresh configuration from the webapp)
-- save the configuration (this is necessary so that the indexed flag of the project is persistent). The -R option can be used to supply path to read-only configuration so that it is merged with current configuration.
+- save the configuration (this is necessary so that the indexed flag of the project is persistent). The `-R` indexer option can be used to supply path to read-only configuration so that it is merged with current configuration.
 ```
    opengrok-projadm -b /opengrok -r
 ```
@@ -36,7 +36,7 @@ The following examples assume that OpenGrok install base is under the `/opengrok
 ## Deleting a project
 
 - backup current config
-- delete the project from configuration (deletes project's index data and refreshes on disk configuration). The -R option can be used to supply path to read-only configuration so that it is merged with current configuration.
+- delete the project from configuration (deletes project's index data and refreshes on disk configuration). The `-R` indexer option can be used to supply path to [read-only configuration](https://github.com/oracle/opengrok/wiki/Read-only-configuration) so that it is merged with current configuration.
 ```
    opengrok-projadm -b /opengrok -d PROJECT
 ```
