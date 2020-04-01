@@ -40,13 +40,7 @@ The next sections start by suggesting to backup current configuration. This coul
 
 This is necessary as a prevention if something goes wrong.
 
-## Indexing a project
-
-The [indexing](https://github.com/oracle/opengrok/wiki/How-to-setup-OpenGrok#step3---indexing) part of the wiki explains how to run the indexer for single project.
-
-TODO
-
-## Adding and indexing a project
+## Adding project
 
 - backup current config
 - add the project data to a directory under the source root directory
@@ -57,14 +51,17 @@ TODO
    opengrok-projadm -b /opengrok -a PROJECT
 ```
 - change any per-project settings (see [Web services](/OpenGrok/OpenGrok/wiki/Web-services#rest-api))
-- index the project
-  - it is recommended to use the `opengrok-reindex-project` script (it downloads fresh configuration from the webapp)
-- save the configuration (this is necessary so that the indexed flag of the project is persistent). The `-R` indexer option can be used to supply path to read-only configuration so that it is merged with current configuration.
+
+## Indexing a project
+
+The [indexing](https://github.com/oracle/opengrok/wiki/How-to-setup-OpenGrok#step3---indexing) part of the wiki explains how to run the indexer for single project.
+
+Now, there is the `opengrok-reindex-project` script which is recommended to use, it downloads fresh configuration from the webapp so that the indexer has the knowledge about indexed project and its repositories.
+
+Once the project reindex is done, save the configuration (this is necessary so that the indexed flag of the project is persistent). The `-R` indexer option can be used to supply path to read-only configuration so that it is merged with current configuration.
 ```
    opengrok-projadm -b /opengrok -r
 ```
-- now it is possible to reindex the sync and reindex the project in a cycle 
-(see [repository synchronization](/OpenGrok/OpenGrok/wiki/Repository-synchronization#syncpy))
 
 ## Deleting a project
 
