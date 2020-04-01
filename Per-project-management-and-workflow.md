@@ -40,7 +40,7 @@ The next sections start by suggesting to backup current configuration. This coul
 
 This is necessary as a prevention if something goes wrong.
 
-## Adding project
+## Adding a project
 
 - backup current config
 - add the project data to a directory under the source root directory
