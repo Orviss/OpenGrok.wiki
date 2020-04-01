@@ -30,7 +30,7 @@ The thing with indexer is that either it has to discover projects and their repo
 
 # Building blocks
 
-The following is assuming that the commands `opengrok-projadm`, `opengrok-groups` and `opengrok-config-merge` tools are in `PATH`. You can install these from the opengrok-tools python package available in the [release tarball](https://github.com/oracle/opengrok/wiki/How-to-setup-OpenGrok#step1---install-management-tools-optional).
+The following is assuming that the commands `opengrok-projadm`, `opengrok-groups` and `opengrok-config-merge` tools are in `PATH`. You can install these from the `opengrok-tools` python package available in the [release tarball](https://github.com/oracle/opengrok/wiki/How-to-setup-OpenGrok#step1---install-management-tools-optional).
 
 Using the `opengrok-projadm` tool (that utilizes the `opengrok-config-merge` tool and [RESTful API](/OpenGrok/OpenGrok/wiki/Web-services#rest-api)) it is possible to manage the projects.
 
