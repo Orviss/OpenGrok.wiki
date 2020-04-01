@@ -40,4 +40,5 @@ The following examples assume that OpenGrok install base is under the `/opengrok
 ```
    opengrok-projadm -b /opengrok -d PROJECT
 ```
-- perform any necessary authorization, group, per-project adjustments in read-only configuration (if any) - see [putting read-only configuration into effect](https://github.com/oracle/opengrok/wiki/Read-only-configuration#putting-read-only-configuration-into-effect) 
+- perform any necessary authorization, group, per-project adjustments in read-only configuration (if any)
+  - see [putting read-only configuration into effect](https://github.com/oracle/opengrok/wiki/Read-only-configuration#putting-read-only-configuration-into-effect) 
