@@ -9,7 +9,7 @@ with incompatible Lucene indexes.
 
 The following is assuming that the commands `opengrok-projadm`, `opengrok-groups` and `opengrok-config-merge` tools are in `PATH`. You can install these from the opengrok-tools python package available in the [release tarball](https://github.com/oracle/opengrok/wiki/How-to-setup-OpenGrok#step1---install-management-tools-optional).
 
-Combine these procedures with the parallel processing tools and you have per-project management with parallel processing.
+Combine these procedures with the parallel processing tools (see [repository synchronization](/OpenGrok/OpenGrok/wiki/Repository-synchronization#syncpy)) and you have per-project management with parallel processing.
 
 The following examples assume that OpenGrok install base is under the `/opengrok` directory.
 
