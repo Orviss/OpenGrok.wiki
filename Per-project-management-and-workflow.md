@@ -1,15 +1,22 @@
 ## Motivation
 
-OpenGrok can be run with or without projects. A project is simply a directory directly underneath the OpenGrok source root directory. A project can have zero or more Source Code Management repositories underneath. In a setup without projects, all of the data have to be indexed at once. With projects however, each project has its own index so it is possible to index projects in parallel, thus speeding the overall process. Better yet, this can include project synchronization which usually involves running commands like `git pull` in all the repositories for given project.
+OpenGrok can be run with or without projects. A project is simply a directory directly underneath the OpenGrok source root directory. A project can have zero or more Source Code Management repositories underneath. In a setup without projects, all of the data have to be indexed at once. With projects however, each project has its own index so it is possible to index projects in parallel, thus speeding the overall process. 
 
-This is handy in case the synchronization, indexing for some of the projects is taking a long time or simply you have lots of projects. Or all of it together.
+When working with project data, there are 2 types of processing that can take a long time:
+  - synchronization: updating project data so that it matches its origin
+    - usually involves running commands like `git pull` in all the repositories for given project.
+  - indexing: updating the index so that it matches the project data
 
-Previously, it was necessary to index all of source root in order to discover new projects.
-Starting with OpenGrok 1.1, using the `opengrok-projadm` tool (that utilizes the `opengrok-config-merge` tool and RESTful API) it is possible to manage the projects.
+For some projects either or both steps can take a long time. Say you have a repository that has its origin residing on a [NFS](https://en.wikipedia.org/wiki/Network_File_System) share across the Atlantic so it has high latency plus it uses legacy VCS that operates not on changesets but on individual files and therefore the repository takes a long time to synchronize. Or, there is a repository that has a large number of files so the initial phase of indexing always takes a long time (due to scanning the whole project directory tree for changed files) even though the incremental changes are small.
+
+Or maybe there is lots of lots of projects that exhibit some of these characteristics.
+
+Previously, it was necessary to index all of source root in order to discover new projects and put them to configuration. The thing with indexer is that either it has to discover projects and their repositories during the indexing preparation or it has to know them in advance.
+
+Starting with OpenGrok 1.1, it is possible to manage and index projects separately.
+
 As a result, the indexing of complete source root is only necessary when upgrading across OpenGrok version
-with incompatible Lucene indexes.
-
-The following is assuming that the commands `opengrok-projadm`, `opengrok-groups` and `opengrok-config-merge` tools are in `PATH`. You can install these from the opengrok-tools python package available in the [release tarball](https://github.com/oracle/opengrok/wiki/How-to-setup-OpenGrok#step1---install-management-tools-optional).
+with incompatible [Lucene](https://en.wikipedia.org/wiki/Apache_Lucene) indexes.
 
 Combine these procedures with the parallel processing tools (see [repository synchronization](/OpenGrok/OpenGrok/wiki/Repository-synchronization#syncpy)) and you have per-project management with parallel processing.
 
@@ -20,6 +27,10 @@ The following examples assume that OpenGrok install base is under the `/opengrok
 TODO
 
 ## Building blocks
+
+The following is assuming that the commands `opengrok-projadm`, `opengrok-groups` and `opengrok-config-merge` tools are in `PATH`. You can install these from the opengrok-tools python package available in the [release tarball](https://github.com/oracle/opengrok/wiki/How-to-setup-OpenGrok#step1---install-management-tools-optional).
+
+Using the `opengrok-projadm` tool (that utilizes the `opengrok-config-merge` tool and RESTful API) it is possible to manage the projects.
 
 ### Configuration backup
 
