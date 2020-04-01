@@ -2,7 +2,7 @@ While by itself OpenGrok does not provide a way how to synchronize repositories 
 
 These scripts assume that OpenGrok is setup with projects (i.e. use the `-P` indexer option).
 
-See https://github.com/OpenGrok/OpenGrok/wiki/Per-project-management for more details on per-project management.
+See https://github.com/OpenGrok/OpenGrok/wiki/Per-project-management-and-workflow for more details on per-project management.
 
 There are 2 main scripts:
   - `opengrok-sync` - provides a way how to run a sequence of commands for a set of projects (in parallel).
