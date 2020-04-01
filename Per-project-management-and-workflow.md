@@ -1,4 +1,4 @@
-## Motivation
+# Motivation
 
 OpenGrok can be run with or without projects. A project is simply a directory directly underneath the OpenGrok source root directory. A project can have zero or more Source Code Management repositories underneath. In a setup without projects, all of the data has to be indexed at once. With projects however, each project has its own index so it is possible to index projects in parallel, thus speeding the overall process. 
 
@@ -20,7 +20,7 @@ Combine these procedures with the parallel processing tools (see [repository syn
 
 The following examples assume that OpenGrok install base is under the `/opengrok` directory.
 
-## Workflow
+# Workflow
 
 It is possible to start from scratch or using OpenGrok instance that already indexes all projects in one go.
 
@@ -28,25 +28,25 @@ There are some design choices that need to be dealt with.
 
 The thing with indexer is that either it has to discover projects and their repositories during the indexing preparation or it has to know them in advance.
 
-## Building blocks
+# Building blocks
 
 The following is assuming that the commands `opengrok-projadm`, `opengrok-groups` and `opengrok-config-merge` tools are in `PATH`. You can install these from the opengrok-tools python package available in the [release tarball](https://github.com/oracle/opengrok/wiki/How-to-setup-OpenGrok#step1---install-management-tools-optional).
 
 Using the `opengrok-projadm` tool (that utilizes the `opengrok-config-merge` tool and [RESTful API](/OpenGrok/OpenGrok/wiki/Web-services#rest-api)) it is possible to manage the projects.
 
-### Configuration backup
+## Configuration backup
 
 The next sections start by suggesting to backup current configuration. This could be done by e.g. copying the `configuration.xml` (that is written by the indexer when using the `-W` indexer option) file aside, taking file-system snapshot of the directory the configuration is stored in etc.
 
 This is necessary as a prevention if something goes wrong.
 
-### Indexing a project
+## Indexing a project
 
 The [indexing](https://github.com/oracle/opengrok/wiki/How-to-setup-OpenGrok#step3---indexing) part of the wiki explains how to run the indexer.
 
 TODO
 
-### Adding and indexing a project
+## Adding and indexing a project
 
 - backup current config
 - add the project data to a directory under the source root directory
@@ -66,7 +66,7 @@ TODO
 - now it is possible to reindex the sync and reindex the project in a cycle 
 (see [repository synchronization](/OpenGrok/OpenGrok/wiki/Repository-synchronization#syncpy))
 
-### Deleting a project
+## Deleting a project
 
 - backup current config
 - delete the project from configuration (deletes project's index data and refreshes on disk configuration). The `-R` indexer option can be used to supply path to [read-only configuration](https://github.com/oracle/opengrok/wiki/Read-only-configuration) so that it is merged with current configuration.
@@ -75,7 +75,6 @@ TODO
 ```
 - perform any necessary authorization, group, per-project adjustments in read-only configuration (if any)
   - see [putting read-only configuration into effect](https://github.com/oracle/opengrok/wiki/Read-only-configuration#putting-read-only-configuration-into-effect) 
-
 
 # opengrok-sync
 
