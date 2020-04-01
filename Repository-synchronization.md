@@ -1,4 +1,4 @@
-While by itself OpenGrok does not provide a way how to synchronize repositories it is shipped with a set of Python scripts that make it easy to both synchronize and reindex.
+While by itself OpenGrok does not provide a way how to synchronize repositories it is shipped with Python script that makes it easy to synchronize.
 
 # opengrok-mirror
 
@@ -7,6 +7,8 @@ The script synchronizes the repositories of projects by running appropriate comm
 The script accepts the configuration either in JSON or YAML.
 
 The script assumes that OpenGrok is setup with projects (i.e. use the `-P` indexer option).
+
+When run in batch mode, the script logs the output to a file for each project. It rotates the logs.
 
 It can be used within the `opengrok-sync` script - see https://github.com/OpenGrok/OpenGrok/wiki/Per-project-management-and-workflow for more details.
 
