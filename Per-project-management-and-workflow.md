@@ -100,7 +100,7 @@ The `-R` indexer option can be used with the `opengrok-projadm` script to supply
 
 # opengrok-sync
 
-provides a way how to run a sequence of commands for a set of projects in parallel.
+provides a way how to run a sequence of commands for a set of projects in parallel. Thus, it can be used to synchronize and reindex a project.
 
 The script accepts the configuration either in JSON or YAML.
 
@@ -137,7 +137,7 @@ cleanup:
   - command: ['http://localhost:8080/source/api/v1/messages?tag=%PROJECT%', DELETE, '']
 ```
 
-**Note: the above `-U 'http://localhost:8080/source'` twice in `reindex-project` is not a typo. It must be specified twice - for the python and for the indexer.**
+**Note: the above `-U 'http://localhost:8080/source'` twice in `opengrok-reindex-project` arguments is not a typo. It must be specified twice - for the python and for the indexer.**
 
 The above `opengrok-sync` command will basically take all directories under `/ws-local` and for each it will run the sequence of commands specified in the `sync.conf` file. This will be done in parallel - on project level. The level of parallelism can be specified using the the `--workers` option (by default it will use as many workers as there are CPUs in the system).
 
