@@ -7,7 +7,7 @@ When working with project data, there are 2 types of processing that can take a 
     - usually involves running commands like `git pull` in all the repositories for given project.
   - indexing: updating the index so that it matches the project data
 
-For some projects either or both steps can take a long time. Say you have a repository that has its origin residing on a [NFS](https://en.wikipedia.org/wiki/Network_File_System) share across the Atlantic so it has high latency plus it uses legacy VCS that operates not on changesets but on individual files and therefore the repository takes a long time to synchronize. Or, there is a repository that has a large number of files so the initial phase of indexing always takes a long time (due to scanning the whole project directory tree for changed files) even though the incremental changes are small.
+For some projects either or both steps can take a long time. Say you have a repository that has its origin residing on a [NFS](https://en.wikipedia.org/wiki/Network_File_System) share across the Atlantic so it has high latency plus it uses legacy VCS that operates not on changesets but on individual files and therefore the repository takes a long time (say tens of minutes if not hours) to synchronize. Or, there is a repository that has a large number of files so the initial phase of indexing always takes a long time (due to scanning the whole project directory tree for changed files) even though the incremental changes are small.
 
 Or maybe there is lots of lots of projects that exhibit some of these characteristics.
 
