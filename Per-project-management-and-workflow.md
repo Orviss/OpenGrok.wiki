@@ -40,6 +40,8 @@ This is necessary as a prevention if something goes wrong.
 
 ### Indexing a project
 
+The [indexing](https://github.com/oracle/opengrok/wiki/How-to-setup-OpenGrok#step3---indexing) part of the wiki explains how to run the indexer.
+
 TODO
 
 ### Adding and indexing a project
