@@ -1,6 +1,6 @@
 ## Motivation
 
-OpenGrok can be run with or without projects. A project is simply a directory directly underneath the OpenGrok source root directory. A project can have zero or more Source Code Management repositories underneath. In a setup without projects, all of the data have to be indexed at once. With projects however, each project has its own index so it is possible to index projects in parallel, thus speeding the overall process. 
+OpenGrok can be run with or without projects. A project is simply a directory directly underneath the OpenGrok source root directory. A project can have zero or more Source Code Management repositories underneath. In a setup without projects, all of the data has to be indexed at once. With projects however, each project has its own index so it is possible to index projects in parallel, thus speeding the overall process. 
 
 When working with project data, there are 2 types of processing that can take a long time:
   - synchronization: updating project data so that it matches its origin
@@ -11,9 +11,7 @@ For some projects either or both steps can take a long time. Say you have a repo
 
 Or maybe there is lots of lots of projects that exhibit some of these characteristics.
 
-Previously, it was necessary to index all of source root in order to discover new projects and put them to configuration. The thing with indexer is that either it has to discover projects and their repositories during the indexing preparation or it has to know them in advance.
-
-Starting with OpenGrok 1.1, it is possible to manage and index projects separately.
+Previously, it was necessary to index all of source root in order to discover new projects and put them to configuration. Starting with OpenGrok 1.1, it is possible to manage and index projects separately.
 
 As a result, the indexing of complete source root is only necessary when upgrading across OpenGrok version
 with incompatible [Lucene](https://en.wikipedia.org/wiki/Apache_Lucene) indexes.
@@ -24,7 +22,11 @@ The following examples assume that OpenGrok install base is under the `/opengrok
 
 ## Workflow
 
-TODO
+It is possible to start from scratch or using OpenGrok instance that already indexes all projects in one go.
+
+There are some design choices that need to be dealt with.
+
+The thing with indexer is that either it has to discover projects and their repositories during the indexing preparation or it has to know them in advance.
 
 ## Building blocks
 
