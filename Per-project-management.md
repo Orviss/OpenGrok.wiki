@@ -33,7 +33,7 @@ The following examples assume that OpenGrok install base is under the `/opengrok
 ```
    opengrok-projadm -b /opengrok -r
 ```
-- now it is possible to reindex the project with `reindex-project.py` (see [repository synchronization](/OpenGrok/OpenGrok/wiki/Repository-synchronization#syncpy))
+- now it is possible to reindex the project with the `opengrok-reindex-project` python script (see [repository synchronization](/OpenGrok/OpenGrok/wiki/Repository-synchronization#syncpy))
 
 ## Deleting a project
 
