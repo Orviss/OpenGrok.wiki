@@ -16,7 +16,8 @@ The following examples assume that OpenGrok install base is under the `/opengrok
 ## Adding project
 
 - backup current config (this could be done by copying the `configuration.xml` file aside, taking file-system snapshot etc.)
-- clone the project repositories under source root directory
+- add the project data to a directory under the source root directory
+  - this usually involves running VCS command such as `git clone` or such
 - perform any necessary authorization adjustments
 - add the project to configuration (also refreshes the configuration on disk):
 ```
