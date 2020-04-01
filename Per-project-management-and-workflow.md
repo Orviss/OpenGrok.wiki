@@ -54,14 +54,30 @@ This is necessary as a prevention if something goes wrong.
 
 ## Indexing a project
 
-The [indexing](https://github.com/oracle/opengrok/wiki/How-to-setup-OpenGrok#step3---indexing) part of the wiki explains how to run the indexer for single project.
+The [indexing](https://github.com/oracle/opengrok/wiki/How-to-setup-OpenGrok#step3---indexing) part of the wiki explains how to run the indexer in general.
 
-Now, there is the `opengrok-reindex-project` script which is recommended to use, it downloads fresh configuration from the webapp so that the indexer has the knowledge about indexed project and its repositories.
+Running the indexer for single project has several constraints:
+  - scanning for repositories/projects is not wanted - no `-P` or `-S` options
+    - however the indexer has to know the project/repository information so it needs to be either retrieved from the web application or use the persistent configuration on disk
+  - it is undesirable to write the configuration that is created during the indexer run to disk - no `-W` option
 
-Once the project reindex is done, save the configuration (this is necessary so that the indexed flag of the project is persistent). The `-R` indexer option can be used to supply path to read-only configuration so that it is merged with current configuration.
+Thus, running the indexer for single project may look like this:
+```
+curl -s -X GET http://localhost:8080/source/api/v1/configuration -o fresh_config.xml
+opengrok-indexer -a /opengrok/dist/lib/opengrok.jar -- \
+    -c /usr/local/bin/ctags -U 'http://localhost:8080/source' -o /opengrok/etc/ctags.config
+    -H PROJECT_NAME -R fresh_config.xml PROJECT_NAME
+```
+
+This does not deal with logging to a separate log file.
+
+Now, there is the `opengrok-reindex-project` script which is recommended to use, it downloads fresh configuration from the webapp so that the indexer has the knowledge about indexed project and its repositories. It can also generate logging configuration on the fly.
+
+Once the project reindex is done, save the configuration (this is necessary so that the indexed flag of the project is persistent. If not made consistent and the web app restarts the project will not be accessible in the web app).
 ```
    opengrok-projadm -b /opengrok -r
 ```
+The `-R` indexer option can be used for `opengrok-projadm` to supply path to [read-only configuration](https://github.com/oracle/opengrok/wiki/Read-only-configuration) so that it is merged with current configuration.
 
 ## Deleting a project
 
