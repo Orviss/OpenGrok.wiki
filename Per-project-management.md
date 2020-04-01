@@ -22,7 +22,7 @@ The following examples assume that OpenGrok install base is under the `/opengrok
 ```
    opengrok-projadm -b /opengrok -a PROJECT
 ```
-- change any per-project settings (see [Web services wiki](/OpenGrok/OpenGrok/wiki/Web-services#rest-api))
+- change any per-project settings (see [Web services](/OpenGrok/OpenGrok/wiki/Web-services#rest-api))
 - reindex
   - it is recommended to use the `opengrok-reindex-project` script (it downloads fresh configuration from the webapp)
 - save the configuration (this is necessary so that the indexed flag of the project is persistent). The -R option can be used to supply path to read-only configuration so that it is merged with current configuration.
