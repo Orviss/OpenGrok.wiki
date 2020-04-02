@@ -70,11 +70,14 @@ Thus, running the indexer for single project may look like this:
 ```
 curl -s -X GET http://localhost:8080/source/api/v1/configuration -o fresh_config.xml
 opengrok-indexer -a /opengrok/dist/lib/opengrok.jar -- \
-    -c /usr/local/bin/ctags -U 'http://localhost:8080/source' \
+    -c /usr/local/bin/ctags \
+    -U 'http://localhost:8080/source' \
     -o /opengrok/etc/ctags.config \
     -R fresh_config.xml
     -H PROJECT_NAME PROJECT_NAME
 ```
+
+The `-U` option is important as it pokes the web app to use the most recent index (that was just created). Also it updates it with the latest repository metadata.
 
 This does not deal with logging to a separate log file. Also, this is not robust when run in parallel due to the configuration handling (it should be stored in temporary file with random name).
 
