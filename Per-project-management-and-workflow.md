@@ -74,7 +74,8 @@ opengrok-indexer -a /opengrok/dist/lib/opengrok.jar -- \
     -U 'http://localhost:8080/source' \
     -o /opengrok/etc/ctags.config \
     -R fresh_config.xml
-    -H PROJECT_NAME PROJECT_NAME
+    -H PROJECT_NAME \
+    PROJECT_NAME
 ```
 
 The `-U` option is important as it pokes the web app to use the most recent index (that was just created). Also it updates it with the latest repository metadata.
