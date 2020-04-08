@@ -139,27 +139,30 @@ Here is the list of top-level properties:
 
 property | Type/unit | Description
 --- | --- | ---
-interval | miliseconds | when the whole server pool is down, wait for this amount before trying again
-searchBase | string | LDAP search base
-webHooks | object | list of web hooks
-countLimit | integer | retry count of connect attempts
-connectTimeout | miliseconds | per server pool connect timeout
-searchTimeout | miliseconds | per server pool search timeout
-servers | object | list of LDAP servers
+`interval` | milliseconds | when the whole server pool is down, wait for this amount before trying again
+`searchBase` | string | LDAP search base
+`webHooks` | object | list of web hooks
+`countLimit` | integer | retry count of connect attempts
+`connectTimeout` | milliseconds | per server pool connect timeout
+`searchTimeout` | milliseconds | per server pool search timeout
+`servers` | object | list of LDAP servers
 
 List of `webHooks` properties:
 
 property | Type/unit | Description
 --- | --- | ---
-URI | string | URI to post HTTP request to
-content | string | the content of the request
+`URI` | string | URI to post HTTP request to
+`content` | string | the content of the request
 
 Server properties:
 
 property | Type/unit | Description
 --- | --- | ---
-name | string | URL of the server
-connectTimeout | milisecond | per server connect timeout
+`name` | string | URL of the server
+`connectTimeout` | milliseconds | per server connect timeout
+`interval` | milliseconds | per server reconnect interval (once the server fails)
+`username` | string | security principal for connecting to the server
+`password` | string | security credential for connecting to the server
 
 The handy thing about the setup is that it can be placed right underneath the `pluginStack` definition, so that it can be shared by all LDAP plugins.
 
