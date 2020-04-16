@@ -55,6 +55,8 @@ java.util.logging.ConsoleHandler.level = WARNING
 java.util.logging.ConsoleHandler.formatter = org.opengrok.indexer.logger.formatter.SimpleFileLogFormatter
 ```
 
+This file will be passed to the Java program used to run the indexer using the standard `-Djava.util.logging.config.file` command line option - see below for how to run the indexer.
+
 ## Check permisions
 
 Now is is also good time to ensure the web application can read from and indexer can write to certain directories. The indexer will need to write to `/opengrok/{data,log}` and the web application will need to be able to read from `/opengrok/{src,etc,data}`.
