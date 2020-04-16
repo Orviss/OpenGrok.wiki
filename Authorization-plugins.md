@@ -154,14 +154,14 @@ property | Type/unit | Description
 `URI` | string | URI to post HTTP request to
 `content` | string | the content of the request
 
-Server properties:
+`LdapServer` properties:
 
 property | Type/unit | Description
 --- | --- | ---
 `name` | string | URL of the server
 `connectTimeout` | milliseconds | per server connect timeout
 `interval` | milliseconds | per server reconnect interval (once the server fails)
-`username` | string | security principal for connecting to the server
+`username` | string | security principal for connecting to the server. Normally this is the _DN_ of the user.
 `password` | string | security credential for connecting to the server
 
 The handy thing about the setup is that it can be placed right underneath the `pluginStack` definition, so that it can be shared by all LDAP plugins.
