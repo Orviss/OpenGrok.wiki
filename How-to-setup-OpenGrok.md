@@ -43,17 +43,22 @@ cp /opengrok/dist/doc/logging.properties /opengrok/etc
 ```
 The stock logging configuration should be customized, in this case we would like to store all logs under the `/opengrok/logs` directory so the contents of the file will look like this:
 ```
-handlers= java.util.logging.FileHandler
+handlers= java.util.logging.FileHandler, java.util.logging.ConsoleHandler
 
 java.util.logging.FileHandler.pattern = /opengrok/log/opengrok%g.%u.log
 java.util.logging.FileHandler.append = false
 java.util.logging.FileHandler.limit = 0
 java.util.logging.FileHandler.count = 30
+java.util.logging.FileHandler.level = ALL
 java.util.logging.FileHandler.formatter = org.opengrok.indexer.logger.formatter.SimpleFileLogFormatter
 
 java.util.logging.ConsoleHandler.level = WARNING
 java.util.logging.ConsoleHandler.formatter = org.opengrok.indexer.logger.formatter.SimpleFileLogFormatter
+
+org.opengrok.level = FINE
 ```
+
+The idea in this file is that console will only receive log messages with level `WARNING` or higher while log files will include everything, in this case log messages with `FINE` or higher.
 
 This file will be passed to the Java program used to run the indexer using the standard `-Djava.util.logging.config.file` command line option - see below for how to run the indexer.
 
