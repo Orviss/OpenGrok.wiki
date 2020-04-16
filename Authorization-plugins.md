@@ -158,7 +158,7 @@ property | Type/unit | Description
 
 property | Type/unit | Description
 --- | --- | ---
-`name` | string | URL of the server
+`name` | string | URL of the server. Something like `ldap://example.com` or `ldaps://example.com`
 `connectTimeout` | milliseconds | per server connect timeout
 `interval` | milliseconds | per server reconnect interval (once the server fails)
 `username` | string | security principal for connecting to the server. Normally this is the _DN_ of the user.
