@@ -201,6 +201,7 @@ Tunable | Type | Since version | Meaning
 `pluginDirectory` | String | XXX | absolute path of [authorization framework](https://github.com/oracle/opengrok/wiki/Authorization) plugin directory
 `allowLeadingWildcard` | boolean | XXX | If set to `true`, allow queries to start with wildcards (e.g. `*` or `?`).
 `authorizationWatchdogEnabled` | boolean | XXX | If set to `true`, observe changes to the authorization plugin directory and reload plugins if there was any change.
+`messageLimit` | int | XXX | maximum number of messages in the system (see https://github.com/oracle/opengrok/wiki/Web-services)
 
 # Optional setup of security manager for Tomcat
 
