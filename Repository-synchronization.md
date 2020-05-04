@@ -109,7 +109,7 @@ disabled_command:
   command:                                                                     
     - http://localhost:8080/source/api/v1/messages                             
     - POST                                                                     
-    - cssClass: info                                                           
+    - messageLevel: info                                                           
       duration: PT1M                                                           
       tags: ['%PROJECT%']                                                      
       text: disabled project                                                   
