@@ -116,7 +116,11 @@ disabled_command:
 projects:
   foo:
     disabled: true
+  bar:
+    disabled: true
+    disabled-reason: "bar is not active anymore"
 ```
+With the above config, a Message will be sent to the OpenGrok web application that will in turn be visible in the user interface for particular project. For project `foo`, simple `disabled project` message will appear. For the `bar` project, message `disabled project: bar is not active anymore` message will appear. For more documentation on RESTful API for the web application see https://github.com/oracle/opengrok/wiki/Web-services
 ### command exec:
 ```yml
 disabled_command:                                                               
