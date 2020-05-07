@@ -43,6 +43,6 @@ The setting of per-project tunables is done in read-only configuration file (see
 Tunable | Type | Since version | Meaning
 --------|------|---------------|--------
 `navigateWindowEnabled` | boolean | 1.1 | display navigate window automatically when browsing xrefs
-`tabSize` | integer | pre 0.12 | size of tabulator in spaces
+`tabSize` | integer | pre 0.12 | size of tabulator in spaces. **project reindex is necessary after changing the value !**
 `handleRenamedFiles` | boolean | 1.1 | disables or enables handling of renamed files
 `historyEnabled` | boolean | 1.1 | enables or disables history for particular project
