@@ -6,7 +6,7 @@ Tunable | Type | Meaning
 --------|------|--------
 `fetchHistoryWhenNotInCache` | `boolean` | avoid generating history for individual files when indexing. This prevents excess commands if the history log for top-level directory of a project cannot be retrieved for some reason (e.g. the command to get the history log fails) at the cost of not having history for given project available (if projects are enabled). This is specific to SCMs that can generate history for directories (e.g. Mercurial, Git, ...).
 `ctags` | `String` | path to [Universal ctags binary](https://github.com/universal-ctags/ctags). If the path is not specified in configuration, the system path will be searched and if no Universal ctags binary is found, the system property `org.opengrok.indexer.analysis.Ctags` will be checked and will be used if non empty.
-`ctagsTimeout` | `long` - number of seconds | timeout for processing of a file by the `ctags` program; if the definitions are not returned within this timeout the ctags process is terminated, default 10 seconds
+`ctagsTimeout` | `long` | timeout in seconds for processing of a file by the `ctags` program; if the definitions are not returned within this timeout the ctags process is terminated, default 10 seconds
 `disabledRepositories` | list of disabled repository types | disable given repository types. This can also be set with the `--disableRepository` Indexer option. When setting this up in configuration, use the `add` method for strings.
 
 Use the types from the table e.g. as follows:
