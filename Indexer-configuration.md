@@ -9,6 +9,15 @@ Tunable | Type | Meaning
 `ctagsTimeout` | `long` - number of seconds | timeout for processing of a file by the `ctags` program; if the definitions are not returned within this timeout the ctags process is terminated, default 10 seconds
 `disabledRepositories` | list of disabled repository types | disable given repository types. This can also be set with the `--disableRepository` Indexer option. When setting this up in configuration, use the `add` method for strings.
 
+Use the types from the table e.g. as follows:
+
+```xml
+<!-- Sample for setCtagsTimeout. Default is 10 -->
+  <void property="ctagsTimeout">
+   <long>11</long>
+  </void>
+```
+
 # Other Indexer configuration
 
 ## Custom ctags configuration
