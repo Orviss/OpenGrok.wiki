@@ -3,8 +3,6 @@
 * http://opengrok.slack.com
 **use shared invite: https://join.slack.com/t/opengrok/shared_invite/zt-45h3yul2-BToDmBmAE3nN~ImJspCCFA
 
-* https://opengrok.slackarchive.io
-
 = Chat =
 
 IRC channel #opengrok on [http://www.freenode.net Freenode] - not used much
