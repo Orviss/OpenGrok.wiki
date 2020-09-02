@@ -278,3 +278,25 @@ In the following example notice these things:
         </object>                                                               
     </void>
 ```
+
+# Debugging plugins' decisions
+
+Adjust the default Tomcat `logging.properties` file like so:
+
+```
+# default handlers
+handlers = 1catalina.org.apache.juli.AsyncFileHandler, 2localhost.org.apache.juli.AsyncFileHandler, 3manager.org.apache.juli.AsyncFileHandler, 4host-manager.org.apache.juli.AsyncFileHandler, java.util.logging.ConsoleHandler
+
+.handlers = 1catalina.org.apache.juli.AsyncFileHandler, java.util.logging.ConsoleHandler
+
+...
+
+# This limits OpenGrok logging.
+java.util.logging.ConsoleHandler.level = FINEST
+java.util.logging.ConsoleHandler.formatter = org.apache.juli.OneLineFormatter
+
+# Bump log level for all authorization plugins.
+opengrok.auth.level = FINEST
+```
+
+Note: this will spew lots of output to the `catalina.out` log file.
