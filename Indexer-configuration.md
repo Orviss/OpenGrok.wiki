@@ -20,6 +20,14 @@ Use the types from the table e.g. as follows:
 
 # Other Indexer configuration
 
+## Environment variables
+
+The username/password for Subversion repositories is set via environment variables:
+  - `OPENGROK_SUBVERSION_USERNAME`
+  - `OPENGROK_SUBVERSION_PASSWORD`
+
+These are common for all Subversion repositories. They will most probably need to be set for the web application as well.
+
 ## Custom ctags configuration
 
 To make ctags recognize additional symbols/definitions/etc. it is possible to
