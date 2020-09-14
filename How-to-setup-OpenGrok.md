@@ -104,13 +104,17 @@ These 2 directories will be treated as projects if the indexer is run with proje
 ## <u>Step.1</u> - Install management tools (optional)
 
 This step is optional, the python package contains wrappers for OpenGrok's indexer and other commands.
-In the release tarball navigate to `tools` subdirectory and install the `opengrok-tools.tar.gz` as a python package. Then you can use [defined commands](https://github.com/oracle/opengrok/tree/master/opengrok-tools#content). You can of course run the plain java yourself, without these wrappers. The tools are mainly useful for [parallel repository synchronization and indexing](https://github.com/oracle/opengrok/wiki/Repository-synchronization) and also in case when managing multiple OpenGrok instances with diverse Java installations.
 
-In shell, you can install the package simply by:
+Install the Python package into Python virtual environment. In shell, you can install the package simply by:
 ```bash
-$ python3 -m pip install opengrok-tools.tar.gz
+# This is assuming you have extracted the OpenGrok release tarball already and you are using bash:
+$ cd tools
+$ python3 -m venv env
+$ . ./env/bin/activate
+$ pip install opengrok-tools.tar.gz
 ```
-Of course, the Python package can be installed into Python virtual environment.
+
+Then you can use [defined commands](https://github.com/oracle/opengrok/tree/master/opengrok-tools#content). You can of course run the plain java yourself, without these wrappers. The tools are mainly useful for [parallel repository synchronization and indexing](https://github.com/oracle/opengrok/wiki/Repository-synchronization) and also in case when managing multiple OpenGrok instances with diverse Java installations.
 
 ## <u>Step.2</u> - Deploy the web application
 
