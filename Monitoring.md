@@ -8,6 +8,7 @@ Insert this snippet into `/etc/prometheus/prometheus.yml`:
 
     metrics_path: '/source/metrics/prometheus'
     static_configs:
+      # replace localhost with actual server name
       - targets: ['localhost:8080']
 ```
 
