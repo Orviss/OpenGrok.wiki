@@ -13,3 +13,5 @@ Insert this snippet into `/etc/prometheus/prometheus.yml`:
 ```
 
 and reload the Prometheus configuration. The web application metrics will become available.
+
+Notable metrics start with `jvm` and `authorization`.
