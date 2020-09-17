@@ -2,6 +2,8 @@
 
 The monitoring endpoints do not go through authorization checks. Also they are **not** restricted to localhost.
 
+The meters are not per project on purpose. Firstly, to avoid metric cardinality explosion, secondly not to leak any private information (given the above).
+
 # web application
 
 `/metrics/prometheus` serves metrics in the Prometheus format. If the web application is running on `https://foo.bar/source/` then the URL for the metrics will be `https://foo.bar/source/metrics/prometheus`
