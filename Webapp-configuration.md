@@ -202,7 +202,6 @@ Tunable | Type | Since version | Meaning
 `allowLeadingWildcard` | boolean | XXX | If set to `true`, allow queries to start with wildcards (e.g. `*` or `?`).
 `authorizationWatchdogEnabled` | boolean | XXX | If set to `true`, observe changes to the authorization plugin directory and reload plugins if there was any change.
 `messageLimit` | int | XXX | maximum number of messages in the system (see https://github.com/oracle/opengrok/wiki/Web-services)
-`indexerCommandTimeout` | int (seconds) | 1.4.4 | timeout of external commands executed during indexing
 `interactiveCommandTimeout` | int (seconds) | 1.4.4 | timeout of external commands executed from the UI
 `webappStartCommandTimeout` | int (seconds) | 1.4.4 | timeout of external commands executed during web application start
 `restfulCommandTimeout` | int (seconds) | 1.4.4 | timeout of external commands executed via RESTful API
