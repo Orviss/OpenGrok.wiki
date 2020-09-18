@@ -205,6 +205,7 @@ Tunable | Type | Since version | Meaning
 `interactiveCommandTimeout` | int (seconds) | 1.4.4 | timeout of external commands executed from the UI
 `webappStartCommandTimeout` | int (seconds) | 1.4.4 | timeout of external commands executed during web application start
 `restfulCommandTimeout` | int (seconds) | 1.4.4 | timeout of external commands executed via RESTful API
+`includeRoot` | string | XXX | root directory of include files (see the Include files section above)
 
 # Optional setup of security manager for Tomcat
 
