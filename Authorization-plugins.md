@@ -145,6 +145,7 @@ property | Type/unit | Description
 `countLimit` | integer | retry count of connect attempts
 `connectTimeout` | milliseconds | per server pool connect timeout
 `searchTimeout` | milliseconds | per server pool search timeout
+`readTimeout` | milliseconds | per server pool read timeout
 `servers` | object | list of LDAP servers
 
 List of `webHooks` properties:
