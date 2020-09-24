@@ -9,6 +9,9 @@ Tunable | Type | Meaning
 `ctagsTimeout` | `long` | timeout in seconds for processing of a file by the `ctags` program; if the definitions are not returned within this timeout the ctags process is terminated, default 10 seconds
 `disabledRepositories` | list of disabled repository types | disable given repository types. This can also be set with the `--disableRepository` Indexer option. When setting this up in configuration, use the `add` method for strings.
 `indexerCommandTimeout` | int (seconds) | timeout of external commands executed during indexing (since version 1.4.4)
+`indexingParallelism` | int | number of threads to create in the second phase of indexing when actual index is created. Can be also set via `-T` indexer option. Directly influences number of spawned ctags processes (one for each indexer thread).
+`historyParallelism` | int | number of threads to create in the first phase of indexing when history cache is generated (i.e. if `-H` indexer option is used).
+`historyRenamedParallelism` | int | number of threads to create when storing history of renamed files (`--renamedHistory on` indexer option). These are created next to the general history handling threads; so there can be maximum `historyParallelism` + `historyRenamedParallelism` threads in total during the second phase of indexing (again, assumes `-H`).
 
 Use the types from the table e.g. as follows:
 
