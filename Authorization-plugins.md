@@ -73,18 +73,33 @@ Each of the LDAP plugins performs a query to LDAP server to determine whether to
 
 ## LDAP setup
 
-All LDAP plugins can use distinct LDAP server configuration. The configuration is put info effect by using the `setup` property, for example:
+All LDAP plugins can use distinct LDAP server configuration. The configuration is put info effect by using the `setup` property, for example  [readonly configuration](https://github.com/oracle/opengrok/wiki/Read-only-configuration) file will look like this:
 
 ```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<java version="1.8.0_172" class="java.beans.XMLDecoder">
+ <object class="org.opengrok.indexer.configuration.Configuration" id="Configuration0">
+
+  <void property="pluginStack">
+        <!-- The setup will be inherited to all sub-stacks -->
         <void property="setup">
             <void method="put">
                 <string>configuration</string>
                 <string>/opengrok/auth/config/ldap-plugin-config-corp.xml</string>
             </void>
         </void>
+
+        <!-- Place for authorization sub-stacks and/or authorization plugins -->
+
+    </void>
+
+   <!-- Authorization config end -->
+
+ </object>
+</java>
 ```
 
-and the `ldap-plugin-config-corp.xml` file can have these contents:
+and here is an example of the `ldap-plugin-config-corp.xml` file (referenced above in the readonly configuration file):
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -118,6 +133,9 @@ and the `ldap-plugin-config-corp.xml` file can have these contents:
                 </void>
                 <void property="searchTimeout">
                  <int>3000</int>
+                </void>
+                <void property="readTimeout">
+                 <int>1000</int>
                 </void>
                 <void property="servers">
                         <void method="add">
