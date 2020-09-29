@@ -107,7 +107,7 @@ echo bar > /opengrok/etc/bar-whitelist.txt
 echo root >> /opengrok/etc/bar-whitelist.txt
 ```
 
-Now let's save the following into `/opengrok/etc/readonly-configuration.xml`:
+Now let's save the following into `/opengrok/etc/readonly-configuration.xml` (to be used as [read-only configuration](https://github.com/oracle/opengrok/wiki/Read-only-configuration)):
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <java version="1.8.0_60" class="java.beans.XMLDecoder">
