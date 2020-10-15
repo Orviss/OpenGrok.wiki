@@ -29,7 +29,8 @@ Notable metrics start with:
 
 # Indexer
 
-The indexer metrics are exported in StatsD format. Here's example of complete read-only configuration:
+The indexer metrics are exported in StatsD format. Here's example of complete [read-only configuration](https://github.com/oracle/opengrok/wiki/Read-only-configuration):
+
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <java version="11.0.4" class="java.beans.XMLDecoder">
@@ -53,6 +54,14 @@ The indexer metrics are exported in StatsD format. Here's example of complete re
  </object>
 </java>
 ```
+
+Configurable options:
+
+| *name*   | *type*              | *value*               |
+| ---      | ------------------  | --------------------- |
+| `port`   | `int`               | TCP/UDP port number   |
+| `host`   | `String`            | hostname              |
+| `flavor` | `StatsdFlavor` enum | type of statsd export |
 
 The set of Micrometer built in meters is the same as for the web application.
 
