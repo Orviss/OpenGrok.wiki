@@ -26,3 +26,34 @@ Notable metrics start with:
   - `jvm`
   - `authorization`
   - `requests`
+
+# Indexer
+
+The indexer metrics are exported in StatsD format. Here's example of complete read-only configuration:
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<java version="11.0.4" class="java.beans.XMLDecoder">
+ <object class="org.opengrok.indexer.configuration.Configuration" id="Configuration0">
+
+  <void property="statsdConfig">
+     <void property="port">
+       <int>8125</int>
+     </void>
+     <void property="host">
+       <string>localhost</string>
+     </void>
+     <void property="flavor">
+       <object class="java.lang.Enum" method="valueOf">
+         <class>io.micrometer.statsd.StatsdFlavor</class>
+         <string>ETSY</string>
+       </object>
+    </void>
+  </void>
+
+ </object>
+</java>
+```
+
+The set of Micrometer built in meters is the same as for the web application.
+
+If the indexer is run in per project mode, a `projects` tag is added to all the metrics with a value containing project names separated with commas.
