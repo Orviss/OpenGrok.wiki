@@ -3,10 +3,6 @@
 * http://opengrok.slack.com
 **use shared invite: https://join.slack.com/t/opengrok/shared_invite/zt-45h3yul2-BToDmBmAE3nN~ImJspCCFA
 
-= Chat =
+= Old mailing list archives =
 
-IRC channel #opengrok on [http://www.freenode.net Freenode] - not used much
-
-== Old archives ==
-
-Current and past archives of opengrok-discuss mailing list in readable/searchable form is available on [http://marc.info/?l=opensolaris-opengrok-discuss&r=1&w=2 marc.info]
+Archives of the opengrok-discuss mailing list in readable/searchable form is available on [http://marc.info/?l=opensolaris-opengrok-discuss&r=1&w=2 marc.info]
