@@ -63,11 +63,13 @@ Configurable options:
 
 | *name*   | *type*              | *value*               |
 | ---      | ------------------  | --------------------- |
-| `port`   | `int`               | TCP/UDP port number   |
+| `port`   | `int`               | UDP port number   |
 | `host`   | `String`            | hostname              |
 | `flavor` | `StatsdFlavor` enum | type of statsd export |
 
 The set of Micrometer built in meters is the same as for the web application.
+
+The StatsD export is setup using buffered output and sent via UDP to the host/port in the configuration. Even with buffering on this can generate some heavy traffic.
 
 If the indexer is run in per project mode, a `projects` tag is added to all the metrics with a value containing project names separated with commas.
 
