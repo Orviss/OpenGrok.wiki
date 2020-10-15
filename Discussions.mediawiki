@@ -7,15 +7,6 @@
 
 IRC channel #opengrok on [http://www.freenode.net Freenode] - not used much
 
-= Mailing lists =
-
-There are 2 mailing lists:
-
-* opengrok-users@yahoogroups.com (user topics)
-* opengrok-dev@yahoogroups.com (developers' discussion)
-
-To subscribe, send email to <nowiki><mailing_list_name></nowiki>-subscribe@yahoogroups.com
-
 == Old archives ==
 
 Current and past archives of opengrok-discuss mailing list in readable/searchable form is available on [http://marc.info/?l=opensolaris-opengrok-discuss&r=1&w=2 marc.info]
