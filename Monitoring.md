@@ -29,7 +29,11 @@ Notable metrics start with:
 
 # Indexer
 
-The indexer metrics are exported in StatsD format. Here's example of complete [read-only configuration](https://github.com/oracle/opengrok/wiki/Read-only-configuration):
+The indexer metrics are exported in StatsD format. 
+
+## Configuration
+
+Here's example of complete [read-only configuration](https://github.com/oracle/opengrok/wiki/Read-only-configuration):
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -66,3 +70,44 @@ Configurable options:
 The set of Micrometer built in meters is the same as for the web application.
 
 If the indexer is run in per project mode, a `projects` tag is added to all the metrics with a value containing project names separated with commas.
+
+## Example
+
+To use statsd with Prometheus run the statsd-exporter like so with Docker:
+
+```bash
+#!/bin/bash
+
+docker run --name=prom-statsd-exporter \
+    -p 9123:9102 \
+    -p 8125:8125/udp \
+    -v $PWD/mapping.yml:/tmp/mapping.yml \
+    prom/statsd-exporter \
+        --statsd.mapping-config=/tmp/mapping.yml \
+        --statsd.listen-udp=:8125 \
+        --web.listen-address=:9102
+```
+
+The configuration in `mapping.yml` can look like this:
+
+```yml
+mappings:
+    # usage:
+    #   jvmMemoryUsed.area.nonheap.id.Compressed_Class_Space.statistic.value:XYZ
+  - match: "jvmMemoryUsed.area.*.id.*.statistic.value"
+    name: "jvmMemoryUsed"
+    labels:
+        area: "$1"
+        id: "$2"
+```
+
+This will map statsd metric names to native Prometheus metric names with tags.
+
+The Prometheus config snippet can look like this:
+
+```yml
+  - job_name: 'statsd'
+    static_configs:
+      - targets: ['localhost:9123']
+        labels: {'host': 'localhost'}
+```
