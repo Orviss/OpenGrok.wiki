@@ -8,7 +8,7 @@ To understand the source code, you can peruse generated [Javadocs](https://oracl
 
 OpenGrok can be built and tested on any system with Java. You will need:
 
-1. At least JDK8
+1. At least JDK 11
 1. [Universal ctags](https://github.com/universal-ctags) (built from source)
 1. Git (for cloning the repository)
 1. Subversion (needed for successful build)
