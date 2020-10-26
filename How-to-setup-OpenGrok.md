@@ -5,7 +5,7 @@ Note, that you need to create the index no matter what is your use case. Without
 
 You need the following:
 
-- [JDK](http://www.oracle.com/technetwork/java/) 1.8 or higher
+- JDK 11 or higher
 - OpenGrok '''binaries''' from https://github.com/OpenGrok/OpenGrok/releases (.tar.gz file with binaries, not the source code tarball !)
 - https://github.com/universal-ctags for analysis (avoid Exuberant ctags, they are not maintained anymore)
 - A servlet container like [GlassFish](https://glassfish.dev.java.net/) or [Tomcat](http://tomcat.apache.org) 8.0 or later also running with Java at least 1.8
