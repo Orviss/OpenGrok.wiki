@@ -37,12 +37,14 @@ Name | Purpose
 
 ## UserWhiteListPlugin
 
-Checks `username` of the `User` object against a whitelist stored in text file (one username per line). This plugin depends on the `UserPlugin` (which sets the `User` object as a request attribute) so it needs to be in the stack below.
+Checks a field of the `User` object against a whitelist stored in a text file (one entry per line). By default the plugin checks the `username` field of the `User object`. It can be configured to check either the `username` or the `id` field.
+
+This plugin depends on the `UserPlugin` (which sets the `User` object as a request attribute) so `UserWhiteListPlugin` needs to be in the stack below `UserPlugin`.
 
 ### Example configuration
 
 ```xml
-<void method="add">
+            <void method="add">
                 <object class="org.opengrok.indexer.authorization.AuthorizationPlugin">
                     <void property="forProjects">
                             <void method="add">
@@ -56,6 +58,11 @@ Checks `username` of the `User` object against a whitelist stored in text file (
                         <string>REQUIRED</string>
                     </void>
                     <void property="setup">
+                        <!-- fieldName is optional. By default the username field is checked. -->
+                        <void method="put">
+                             <string>fieldName</string>
+                             <string>id</string> <!-- non-default -->
+                        </void>
                         <void method="put">
                              <string>file</string>
                              <string>/opengrok/etc/foo-whitelist.txt</string>
