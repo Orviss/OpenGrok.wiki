@@ -3,9 +3,9 @@ For now this page will contain features that are not obvious or visible immediat
 # Intelligence window
 
 When browsing a source code, press `1` when hovering over a link/symbol and the intelligence window will appear.
-It allows to perform highlighting and various searches.
+It allows to perform highlighting and various searches. It looks like this:
 
-
+[![Intelligence window](images/intelligence_window.png)](images/intelligence_window.png)
 
 # Searching
 
