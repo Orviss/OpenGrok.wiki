@@ -65,6 +65,61 @@ In the above config, the `userland` project will be run with environment variabl
 
 The `opengrok-master` project contains a RCS repository that would make the mirroring fail (since `opengrok-mirror` does not support RCS yet) so it is marked as ignored.
 
+## Repository commands
+
+Repository commands use extended syntax, generally there are two commands utilized by the tools:
+
+1. incoming check
+2. repository synchronization
+
+The tools internally utilizes the necessary logic to perform these tasks, using the basic repository commands.
+It is possible to override the repository commands with:
+
+```yaml
+commands:
+  hg: /usr/bin/hg
+  svn: /usr/bin/svn
+  teamware: /ontools/onnv-tools-i386/teamware/bin
+```
+
+When this basic configuration is not enough for you, it is possible to override the logic by providing custom
+command for each task:
+
+```yaml
+commands:
+  git:
+    incoming: ['/bin/echo', 'some new changes!']
+    sync: ['git', 'pull']
+```
+
+If you override only one of the commands, the tools will use the default internal logic to perform the other command.
+For a special case when you want to override one of the commands while using the default routine
+for the other **with different repository command**, use following syntax:
+
+```yaml
+commands:
+  git:
+    # override repository command
+    command: /my/custom/git
+    # override incoming check with custom command (/my/custom/git is not called for incoming check)
+    incoming: ['/bin/echo', 'some new changes!']
+```
+
+### Custom sync command
+
+The command is run in the repository directory as the cwd and is expected to return:
+
+- 0 - for successful synchronization
+- non-zero status - for failed synchronization (with possible error output)
+
+### Custom mirroring command
+
+The command is run in the repository directory as the cwd and is expected to return:
+- 0 - for successful incoming check and
+    - empty stdout for **no incoming changes**
+    - non-empty stdout for **incoming changes**
+- non-zero status - for failed incoming check (with possible error output)
+
 ## URI specifications
 
 Just like `opengrok-sync`, `opengrok-mirror` also queries the web app for various properties, so if the web application is not listening on default host/port, the URI location has to be specified using the -U option.
