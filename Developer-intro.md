@@ -180,3 +180,11 @@ See [Testing wiki](https://github.com/oracle/opengrok/wiki/Testing) for more inf
 Once done with your changes, save them, `git commit` and `push` them to your repository (or you can do the Git dance directly from your IDE). From there it is possible to create new pull request to the upstream master branch using the standard Github process (https://help.github.com/articles/creating-a-pull-request - again Github help describes this in detail).
 
 Make sure to sign the Oracle Contributor Agreement (http://www.oracle.com/technetwork/goto/oca) and ideally post the contributor number to the pull request.
+
+# Notes on style
+
+The checkstyle plugin enforces certain style.
+
+## Wildcard imports
+
+If you are using IDEA you might want to suppress wildcard imports via `File > Settings > Editor > Java > General > Class count to use import with '*'` and set the count to some high number. Also see https://youtrack.jetbrains.com/issue/IDEA-124296
