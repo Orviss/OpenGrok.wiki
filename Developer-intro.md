@@ -187,4 +187,4 @@ The checkstyle plugin enforces certain style.
 
 ## Wildcard imports
 
-If you are using IDEA you might want to suppress wildcard imports via `File > Settings > Editor > Java > General > Class count to use import with '*'` and set the count to some high number. Also see https://youtrack.jetbrains.com/issue/IDEA-124296
+If you are using IDEA you might want to suppress wildcard imports via `File > Settings > Editor > Java > General`. There set the count to some high number for both `Class count to use import with '*'` and `Names count to use static import with '*'` . Also see https://youtrack.jetbrains.com/issue/IDEA-124296
