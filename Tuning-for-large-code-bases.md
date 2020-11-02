@@ -49,16 +49,15 @@ The heap size limit for web application should be derived from the size of data 
 
 For Suggester data, it should be sufficient to compute the sum of lengths of all `*.wfst` files under the data root and bump the heap limit by that value.
 
-### Tomcat 
+### Tomcat heap
 
-Tomcat by default also supports only small deployments. For bigger ones you
-**might** need to increase its heap which might necessitate the switch to 64-bit
-Java. It will most probably be the same for other containers as well.
-For tomcat you can easily get this done by creating `$CATALINA_BASE/bin/setenv.sh`:
+Tomcat by default supports only small deployments. For bigger ones you
+**might** need to increase its heap (assuming 64-bit Java).
+It will most probably be the same for other containers as well.
+For Tomcat you can easily get this done by creating `$CATALINA_BASE/bin/setenv.sh`:
 
 ```bash
 # cat $CATALINA_BASE/bin/setenv.sh
-# For Solaris you might want to add -d64
 JAVA_OPTS="$JAVA_OPTS -server"
 
 # OpenGrok memory boost to cover all-project searches
