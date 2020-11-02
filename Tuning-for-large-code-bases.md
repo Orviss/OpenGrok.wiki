@@ -49,6 +49,20 @@ The heap size limit for web application should be derived from the size of data 
 
 For Suggester data, it should be sufficient to compute the sum of lengths of all `*.wfst` files under the data root and bump the heap limit by that value.
 
+### Tomcat threads
+
+When using the [per project workflow](https://github.com/oracle/opengrok/wiki/Per-project-management-and-workflow), there is usually many indexer processes running in parallel. Each of these uses several RESTful API calls. These combined can lead to many threads created in the web application. By default Tomcat allows only 200 or so threads so it is usually necessary to bump it in such case.
+
+Configuration snippet example:
+```xml
+    <Connector port="8080" protocol="HTTP/1.1"
+               connectionTimeout="20000"
+               redirectPort="8443"
+               maxThreads="1024" />
+```
+
+There is also `maxConnections` variable.
+
 ### Tomcat heap
 
 Tomcat by default supports only small deployments. For bigger ones you
