@@ -206,7 +206,7 @@ Tunable | Type | Since version | Meaning
 `webappStartCommandTimeout` | int (seconds) | 1.4.4 | timeout of external commands executed during web application start
 `restfulCommandTimeout` | int (seconds) | 1.4.4 | timeout of external commands executed via RESTful API
 `includeRoot` | string | XXX | root directory of include files (see the Include files section above)
-`chattyStatusPage` | boolean | XXX | display verbose information on the status page (e.g. `http://YOURHOST:8080/source/status.jsp`), for instance the details of the authorization stack
+`chattyStatusPage` | boolean | XXX | display verbose information on the status page (e.g. `http://YOURHOST:8080/source/status.jsp`), for instance the details of the authorization stack. This should only be enabled on non-production instance as everyone would get to see the complete authorization stack.
 
 # Optional setup of security manager for Tomcat
 
