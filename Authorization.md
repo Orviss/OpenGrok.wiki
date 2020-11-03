@@ -121,3 +121,7 @@ A typical use of this configuration would be:
 ### Stack of stacks
 
 For more complex deployments, one can configure stack of stacks of plugins. This is handy if the sub-stacks need to share a pre-requisite plugin but have different needs to perform authorization decisions.
+
+## Debugging
+
+See `chattyStatusPage` on https://github.com/oracle/opengrok/wiki/Webapp-configuration#configuration-tunables
