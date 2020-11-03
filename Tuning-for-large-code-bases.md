@@ -51,7 +51,7 @@ For Suggester data, it should be sufficient to compute the sum of lengths of all
 
 ### Tomcat threads
 
-The web application utilizes several thread pools. These are usually sized based on on-line CPUs (cores) in the system. By default Tomcat allows only 200 or so threads for the basic `Connector`. The more CPUs (cores) you have in the system, the higher chance the limit will be reached. So, it might be necessary to bump the limit.
+The web application utilizes several thread pools. These are usually sized based on the number of on-line CPUs (cores) in the system. By default Tomcat allows only 200 or so threads for the basic `Connector`. The more CPUs (cores) you have in the system, the higher chance the limit will be reached. So, it might be necessary to bump the limit.
 
 Also, when using the [per project workflow](https://github.com/oracle/opengrok/wiki/Per-project-management-and-workflow), there is usually many indexer processes running in parallel. Each of these uses several RESTful API calls. These combined can lead to many threads created in the web application.
 
