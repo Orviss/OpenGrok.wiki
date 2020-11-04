@@ -9,7 +9,8 @@ You need the following:
 - OpenGrok '''binaries''' from https://github.com/OpenGrok/OpenGrok/releases (.tar.gz file with binaries, not the source code tarball !)
 - https://github.com/universal-ctags for analysis
   - avoid Exuberant ctags, they are not maintained anymore and OpenGrok does not run with it
-  - also avoid using the ctags package from [snap](https://snapcraft.io/) since it employs security restrictions and fails during indexing
+  - when on Linux distribution avoid using the ctags package from [snap](https://snapcraft.io/) since it employs security restrictions and fails during indexing
+  - using ctags from [Chocolatey](https://chocolatey.org/) on Windows works fine
 - A servlet container like [GlassFish](https://glassfish.dev.java.net/) or [Tomcat](http://tomcat.apache.org) 8.0 or later also running with Java at least 1.8
 - If history is needed, appropriate SCM binaries (in some cases also local CVS/Subversion repository) must be present on the system (e.g. [Subversion](http://subversion.tigris.org) or [Mercurial](http://www.selenic.com/mercurial/wiki/index.cgi) or SCCS or ... )
 - a recent browser for clients - IE, Firefox, recent Chrome or Safari
