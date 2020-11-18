@@ -1,6 +1,6 @@
 # General
 
-Both the web application and indexer can be monitored using built in support for metering.
+Both the web application and indexer can be monitored using built in support for metering. The metrics are available by various means.
 
 The monitoring endpoints do not go through authorization checks. Also they are **not** restricted to localhost.
 
