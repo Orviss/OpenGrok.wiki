@@ -2,7 +2,7 @@
 
 Both the web application and indexer can be monitored using built in support for metering. The metrics are available by various means.
 
-The monitoring endpoints do not go through authorization checks. Also they are **not** restricted to localhost.
+The monitoring API endpoints do not go through authorization checks. Also they are **not** restricted to localhost.
 
 The meters are not per project on purpose. Firstly, to avoid metric cardinality explosion, secondly not to leak any private information (given the above mentioned lack of authorization).
 
