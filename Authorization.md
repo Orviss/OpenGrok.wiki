@@ -50,13 +50,12 @@ You can configure:
 
 The plugins form a linear structure of a list (called stack). The order of invocation of the plugins methods `isAllowed` is determined by their position in the stack. Moreover you can configure a different flag for each of your plugins which is respected when performing the authorization.
 
-There are three flags:
+These flags are supported:
 
-1. **REQUIRED** Failure of such a plugin will ultimately lead to the authorization framework returning failure but only after the remaining plugins have been invoked.
-
-2. **REQUISITE** Like required, however, in the case that such a plugin returns a failure, control is directly returned to the application. The return value is that associated with the first required or requisite plugin to fail.
-
-3. **SUFFICIENT** If such a plugin succeeds and no prior required plugin has failed the authorization framework returns success to the application immediately without calling any further plugins in the stack. A failure of a sufficient plugin is ignored and processing of the plugin list continues unaffected.
+- **REQUIRED**: Failure of such a plugin will ultimately lead to the authorization framework returning failure but only after the remaining plugins have been invoked.
+- **REQUISITE**: Like required, however, in the case that such a plugin returns a failure, control is directly returned to the application. The return value is that associated with the first required or requisite plugin to fail.
+- **SUFFICIENT**: If such a plugin succeeds and no prior required plugin has failed the authorization framework returns success to the application immediately without calling any further plugins in the stack. A failure of a sufficient plugin is ignored and processing of the plugin list continues unaffected.
+- **OPTIONAL**: failure or success of this plugin does not matter unless it is the only plugin in the stack in which case the failure leads to overall failure.
 
 These are inspired by the [PAM Authorization framework](https://docs.oracle.com/cd/E23823_01/html/816-4557/pam-1.html) and the definition is taken directly from the man pages of the PAM configuration. However OpenGrok does not implement all PAM flags.
 
