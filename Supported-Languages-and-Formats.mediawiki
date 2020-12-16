@@ -171,6 +171,10 @@ The following table lists all supported formats and OpenGrok version in which th
 |zip
 |0.3.1
 |"ZIP"
+|-
+|Typescript
+|TBD
+|"ts"
 |}
 
 
