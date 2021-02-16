@@ -36,4 +36,8 @@ Here is a basic outline of steps to perform reindex from scratch:
    - set source root to the temporary/stable location of the input data (-s)
    - set the data root to the new location of the data root (-d)
 1. check indexer logs
-1. xxx
+1. rewire the source and data root directories
+1. change the values of `sourceRoot` and `dataRoot` properties in the configuration written by the indexer
+1. extract the distribution to the original location
+1. upgrade the Python tools in the original location
+1. deploy the new web app
