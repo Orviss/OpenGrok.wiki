@@ -27,4 +27,13 @@ Here is a basic outline of steps to perform reindex from scratch:
 1. if using the Python tools, update them in the temporary location
 1. create stable image of source code
 1. if using read-only configuration, change it to reflect any OpenGrok configuration changes between currently running OpenGrok version and the version we are upgrading to (e.g. new/changed configuration options)
-1. reindex
+1. reindex. make sure that:
+   - the configuration is not sent to the web application (do not use the -U option)
+   - Java has bigger heap (`-Xmx`)
+   - specific logging configuration is used (the one created above)
+   - configuration file is written (-W)
+   - less worker threads (-T) to impose less load on the system (half the CPUs in the system)
+   - set source root to the temporary/stable location of the input data (-s)
+   - set the data root to the new location of the data root (-d)
+1. check indexer logs
+1. xxx
