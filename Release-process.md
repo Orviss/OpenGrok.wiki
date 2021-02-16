@@ -45,8 +45,3 @@ The below steps are common for both pre-release and final release:
    Go to https://github.com/OpenGrok/OpenGrok/releases and edit the text
    of the release, e.g. adding list of issues fixed, whether complete reindex
    is necessary etc.
-
-1. Send announcement to opengrok-users@yahoogroups.com
-   (the #opengrok Slack channel should receive the release info automatically thanks to Github hooks)
-
-   If this is major release, update https://en.wikipedia.org/wiki/OpenGrok
