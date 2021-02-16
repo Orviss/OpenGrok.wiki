@@ -43,3 +43,9 @@ Here is a basic outline of steps to perform reindex from scratch:
 1. deploy the new web app
 
 It might be good idea to stop Tomcat for the last couple of steps, starting where the source/data directories are changed.
+
+## Notes
+
+There is an important aspect to this: the reindex from scratch might take several days for large input data. During these days, the old indexer and the old web app can run just fine, because the new indexer is reading from stable image (e.g. a snapshot) of the source root and writing to separate data root. Thus, the old mirroring/indexing and new mirroring/indexing processes do not stomp on each other.
+
+However, if the mirroring/indexing is running along the reindex from scratch, then just before switching the source root contents will change. This would lead to inconsistency between the new index and the source root. To overcome this, one would stop the periodic mirroring/reindxing a perform separate reindex using fresh source root snapshot. Then the switch over can be performed. This is something similar to what is done e.g. when migrating a Virtual Machine across physical hosts: the bulk of the memory pages is transferred first and then incremental updates are transferred just before the machine is stopped and brought to life in the new destination.
