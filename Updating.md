@@ -41,3 +41,5 @@ Here is a basic outline of steps to perform reindex from scratch:
 1. extract the distribution to the original location
 1. upgrade the Python tools in the original location
 1. deploy the new web app
+
+It might be good idea to stop Tomcat for the last couple of steps, starting where the source/data directories are changed.
