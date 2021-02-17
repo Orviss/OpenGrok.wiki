@@ -2,7 +2,7 @@ Updating OpenGrok from one version to another is usually easy:
   1. extract the distribution archive
   1. deploy the new web application
 
-When updating OpenGrok, it is usually prudent to update Universal ctags as well. That said, it is recommended to update them one at a time to avoid surprises. I.e. update OpenGrok first, wait for couple of reindex period, then update Universal ctags.
+When updating OpenGrok, it is usually prudent to update Universal ctags as well. That said, it is recommended to update them one at a time to avoid surprises. I.e. update OpenGrok first, wait for couple of reindex runs, then update Universal ctags.
 
 In general, the update should happen only if reindex is not in progress.
 
