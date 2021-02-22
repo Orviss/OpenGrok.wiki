@@ -52,3 +52,5 @@ There is an important aspect to this: the reindex from scratch might take severa
 However, if the mirroring/indexing is running along the reindex from scratch, then just before switching the source root contents will change. This would lead to inconsistency between the new index and the source root. To overcome this, one would stop the periodic mirroring/reindxing and perform separate reindex using fresh source root snapshot. Then the switch over can be performed and periodic mirror/reindex can be enabled once again.
 
 This is something similar to what is done e.g. when migrating a Virtual Machine across physical hosts: the bulk of the memory pages is transferred first and then incremental updates are transferred just before the machine is stopped and brought to life in the new destination.
+
+Just to give you an idea about time, the reindex step (number 8) above can take number of days to complete, while the incremental reindex might take hours or minutes.
