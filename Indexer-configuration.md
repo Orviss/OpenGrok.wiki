@@ -12,6 +12,7 @@ Tunable | Type | Meaning
 `indexingParallelism` | int | number of threads to create in the second phase of indexing when actual index is created. Can be also set via `-T` indexer option. Directly influences number of spawned ctags processes (one for each indexer thread).
 `historyParallelism` | int | number of threads to create in the first phase of indexing when history cache is generated (i.e. if `-H` indexer option is used). These threads usually spawn a SCM command such as `git log`.
 `historyRenamedParallelism` | int | number of threads to create when storing history of renamed files (`--renamedHistory on` indexer option).  These are created next to the general history handling threads; so there can be maximum `historyParallelism` + `historyRenamedParallelism` threads in total during the second phase of indexing (again, assumes `-H`). These threads usually spawn a SCM command such as `git log`.
+`indexerAuthenticationToken` | string | API token to use when performing API calls to the web application. Complements the `authenticationTokens` configuration option for the web app side.
 
 Use the types from the table e.g. as follows:
 
