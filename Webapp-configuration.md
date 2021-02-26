@@ -208,6 +208,7 @@ Tunable | Type | Since version | Meaning
 `includeRoot` | string | XXX | root directory of include files (see the Include files section above)
 `chattyStatusPage` | boolean | XXX | display verbose information on the status page (e.g. `http://YOURHOST:8080/source/status.jsp`), for instance the details of the authorization stack. This should only be enabled on non-production instance as everyone would get to see the complete authorization stack.
 `authenticationTokens` | set of String | 1.5.9 | Authentication Bearer tokens. These are necessary to access some parts of the [RESTful API](https://github.com/oracle/opengrok/wiki/Web-services).
+`allowInsecureTokens` | boolean | 1.5.13 | allow API tokens to be used over insecure channel (i.e. HTTP as opposed to HTTPS). Normally they are allowed over HTTPS only.
 
 
 Read-only configuration snippet for the `authenticationTokens`:
