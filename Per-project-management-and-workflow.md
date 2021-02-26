@@ -191,6 +191,42 @@ Note that the `cleanup` is a set of commands. If any of them fails (i.e. returns
 
 Note that if the web application is listening on non-standard host or port (`localhost` and 8080 is the default), the URI has to be used everywhere where it matters. Given that `opengrok-sync` performs RESTful API queries itself, one has to specify the location using the -U option of this script and then again it is necessary to specify it in the configuration file - for any RESTful API calls or for `opengrok-indexer` command (which also uses the -U option).
 
+## HTTP headers
+
+In the configuration, each command that does an API call, can specify set of HTTP headers via dictionary in the 4th element of the list, e.g.:
+
+```yml
+- command:
+  - 'http://192.160.0.1:8080/source/api/v1/messages?tag=%PROJECT%'
+  - DELETE
+  - 'resync + reindex in progress'
+  - 'Content-type': 'text/plain'
+    'Authorization': 'Bearer foobar'
+```
+
+Also, it is possible to specify common set of headers to be used for each RESTful API command with top level `headers` item:
+
+```yml
+headers:
+  'Authorization': 'Bearer foobar'
+  'X-another-header': 'whoohooo'
+commands:
+- command:
+  - http://192.160.0.1:8080/source/api/v1/messages
+  - POST
+  - messageLevel: warning
+    duration: PT1H
+    tags: ['%PROJECT%']
+    text: resync + reindex in progress
+  - 'X-special-header': 'foo'
+    'X-just-another-header': 'ha'
+...
+```
+
+What happens is that the headers from the `headers` top level configuration item are merged with the command specific headers. So, in the above example, the RESTful command will have the `Authorization`, `X-another-header`, `X-special-header`, `X-just-another-header` headers.
+
+Further, if `opengrok-sync` is run with the `-H` command line option (that can have multiple arguments, i.e. it is possible to specify multiple headers with it), these headers will be merged with the headers from the top level `headers` configuration item and the result will be merged with per command specific headers.
+
 ## Cleanup
 
 If any of the commands in `"commands"` fail, the `"cleanup"` command will be executed. This is handy in this case since the first [RESTful API](https://github.com/oracle/opengrok/wiki/Web-services) call will mark the project with alert in the WEB UI so if any of the commands that follow fails, the cleanup call will be made to clear the alert.
