@@ -233,9 +233,15 @@ If any of the commands in `"commands"` fail, the `"cleanup"` command will be exe
 
 Normal command execution can be also performed in the `cleanup` section.
 
+## Ignoring projects
+
+Sometimes it is useful to ignore some projects in a `opengrok-sync` run (assuming it is run e.g. with `--indexed` so it retrieves the list of projects to process from the web application) such as when a project needs special handling, e.g. different schedule.
+
+These projects can be specified either in the `"ignore_projects"` section in the configuration file (holds a list of project names) or using the `--ignore_project` command line option (can have multiple arguments).
+
 ## Ignoring errors
 
-Some project can be notorious for producing spurious errors so their errors are ignored via the `"ignore_errors"` section.
+Some project can be notorious for producing spurious errors so their errors can be ignored via the `"ignore_errors"` section.
 
 ## Run
 
