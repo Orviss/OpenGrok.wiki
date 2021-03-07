@@ -34,6 +34,8 @@ The directory where to find include files can be configured in the read-only con
 
 In general, be careful with what you put inside these files. Especially the `header_include` is sensitive - if you put too high elements in there, it could corrupt the rendering of the pages.
 
+Note that the contents of these files are cached in the web application for performance. If you need to reload the content use the `/system/includes/reload` API endpoint - see https://github.com/oracle/opengrok/wiki/Web-services for details.
+
 # webapp parameters
 
 You might need to modify the web application if you don't store the
