@@ -162,6 +162,8 @@ Note that the web application needs to be able to access the files under both da
 
 Another thing to keep in mind is that the web application needs to be able to run source code management commands (such as `git`) in order to display history related views (e.g. making diffs of changes, displaying annotations etc.), basically in the same way as the indexer when it generates history cache. Therefore, permissions and/or environment variables need to be set for the application server.
 
+Do not change anything under the deployed/unpacked WAR archive except the `WEB-INF/web.xml` file as it can break your deployment in strange ways.
+
 See https://github.com/oracle/opengrok/wiki/Webapp-configuration for more configuration options of the web application.
 
 Also see https://github.com/oracle/opengrok/wiki/Security
