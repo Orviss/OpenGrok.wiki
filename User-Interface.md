@@ -10,7 +10,7 @@ The web application has several views:
 
 # Scopes
 
-In the xref view one can toggle the "Scopes". These normally show which function you are in. This is handy when scrolling through long (perhaps spaghetti code) functions.
+In the xref view one can toggle the "Scopes" window. It normally shows which function you are in, along with function arguments. This is handy when scrolling through long (perhaps spaghetti code) functions.
 
 # Intelligence window
 
