@@ -12,6 +12,15 @@ The web application has several views:
 
 In the xref view one can toggle the "Scopes" window. It normally shows which function you are in, along with function arguments. This is handy when scrolling through long (perhaps spaghetti code) functions.
 
+[![Scopes](images/opengrok-scopes.png)](images/opengrok-scopes.png)
+
 # Intelligence window
 
-TODO
+When browsing a source code, press `1` when hovering over a link/symbol and the intelligence window will appear.
+It allows to perform highlighting and various searches. It looks like this:
+
+[![Intelligence window](images/intelligence_window.png)](images/intelligence_window.png)
+
+# Searching
+
+The full text search is case insensitive, while definitions/references search is case sensitive.
