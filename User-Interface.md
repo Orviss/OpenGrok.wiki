@@ -8,6 +8,10 @@ The web application has several views:
   - history
     - includes annotation
 
+# Project double click
+
+If you have projects enabled, you can double click on project name either in the project picker or on the rectangle showing the selected project and it will take you to the directory listing of this project.
+
 # Scopes
 
 In the xref view one can toggle the "Scopes" window. It normally shows which function you are in, along with function arguments. This is handy when scrolling through long (perhaps spaghetti code) functions.
