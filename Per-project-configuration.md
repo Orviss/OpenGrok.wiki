@@ -46,3 +46,4 @@ Tunable | Type | Since version | Meaning
 `tabSize` | integer | pre 0.12 | size of tabulator in spaces. **project reindex is necessary after changing the value !**
 `handleRenamedFiles` | boolean | 1.1 | disables or enables handling of renamed files
 `historyEnabled` | boolean | 1.1 | enables or disables history for particular project
+`mergeCommitsEnabled` | `boolean` | 1.6.5 | enables or disables storing merge commits in history
