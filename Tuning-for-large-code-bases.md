@@ -7,6 +7,10 @@ In general it is recommended to run both the indexer and web application with `-
 If you run the Indexer via the `opengrok-indexer` script, keep in mind that by default it does not set Java heap size so it will use the default value.
 This **might not** be enough, especially for large projects such as [AOSP](https://en.wikipedia.org/wiki/AOSP) or when indexing lots of mid sized projects.
 
+### Git Merge commits
+
+It is possible to disable handling of merge commits in Git via global/per-project configuration. If you have repository with rich history, this might help.
+
 ### Lucene flush buffer size
 
 Lucene 4.x sets indexer defaults:
