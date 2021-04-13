@@ -94,7 +94,7 @@ docker run --name=prom-statsd-exporter \
         --web.listen-address=:9102
 ```
 
-The configuration in `mapping.yml` can look like this:
+The configuration in `/tmp/mapping.yml` can look like this:
 
 ```yml
 mappings:
