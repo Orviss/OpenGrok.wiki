@@ -117,3 +117,5 @@ The Prometheus config snippet can look like this:
       - targets: ['localhost:9123']
         labels: {'host': 'localhost'}
 ```
+
+The Grafana metric will be called `indexer_jvm_memory_used`.
