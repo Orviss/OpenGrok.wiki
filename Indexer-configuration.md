@@ -13,7 +13,7 @@ Tunable | Type | Meaning
 `historyParallelism` | int | number of threads to create in the first phase of indexing when history cache is generated (i.e. if `-H` indexer option is used). These threads usually spawn a SCM command such as `git log`.
 `historyRenamedParallelism` | int | number of threads to create when storing history of renamed files (`--renamedHistory on` indexer option).  These are created next to the general history handling threads; so there can be maximum `historyParallelism` + `historyRenamedParallelism` threads in total during the second phase of indexing (again, assumes `-H`). These threads usually spawn a SCM command such as `git log`.
 `indexerAuthenticationToken` | `String` | API token to use when performing API calls to the web application (e.g. when uploading the new configuration at end of the indexing when running with the -U command line option). Alternatively one can use the `--token` command line option. Complements the `authenticationTokens` configuration option for the web app side.
-`mergeCommitsEnabled` | `boolean` | if set to false it will not add merge commits to history. This will limit JVM memory used during indexing which is sometimes a problem with repositories that have large/rich history. Can be set on per project level. Default is true.
+`mergeCommitsEnabled` | `boolean` | if set to true it will add merge commits to history. This may lead to significantly higher demand for JVM memory used during indexing. This is sometimes a problem with repositories that have large/rich history (e.g. the linux-mainline Git repository with merge commit requires more than 16 GiB of heap). Can be set on per project level. Default is false.
 
 Use the types from the table e.g. as follows:
 
