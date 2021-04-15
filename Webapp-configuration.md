@@ -211,7 +211,8 @@ Tunable | Type | Since version | Meaning
 `chattyStatusPage` | boolean | XXX | display verbose information on the status page (e.g. `http://YOURHOST:8080/source/status.jsp`), for instance the details of the authorization stack. This should only be enabled on non-production instance as everyone would get to see the complete authorization stack.
 `authenticationTokens` | set of String | 1.5.9 | Authentication Bearer tokens. These are necessary to access some parts of the [RESTful API](https://github.com/oracle/opengrok/wiki/Web-services).
 `allowInsecureTokens` | boolean | 1.5.13 | allow API tokens to be used over insecure channel (i.e. HTTP as opposed to HTTPS). Normally they are allowed over HTTPS only.
-
+`webappCtags` | boolean | XXX | If set to true, the web application will generate definitions for historical versions of a file so that they can appear in the Navigate window. The default is `false`. This requires correct path to Universal ctags set via the `ctags` tunable.
+`ctags` | String | XXX | path to Universal ctags binary. Needed for the `webappCtags` tunable.
 
 Read-only configuration snippet for the `authenticationTokens`:
 
