@@ -22,7 +22,7 @@ The navigate window displays the tags (definitions, ...) in given file if they w
 
 In the xref view one can toggle the "Scopes" window. It normally shows which function you are in, along with function arguments. This is handy when scrolling through long (perhaps spaghetti code) functions.
 
-[![Scopes](images/opengrok-scopes.png)](images/opengrok-scopes.png)
+[![Navigate window](images/opengrok-scopes.png)](images/opengrok-scopes.png)
 
 # Intelligence window
 
