@@ -12,6 +12,12 @@ The web application has several views:
 
 If you have projects enabled, you can double click on project name either in the project picker or on the rectangle showing the selected project and it will take you to the directory listing of this project.
 
+# Navigate window
+
+The navigate window displays the tags (definitions, ...) in given file if they were identified. Note that for historical versions of the file the Navigate window is empty unless the [web application was configured](https://github.com/oracle/opengrok/wiki/Webapp-configuration#configuration-tunables) to run the Ctags program when generating the cross reference document on the fly.
+
+[![Scopes](images/navigate-window.png)](images/navigate-window.png)
+
 # Scopes
 
 In the xref view one can toggle the "Scopes" window. It normally shows which function you are in, along with function arguments. This is handy when scrolling through long (perhaps spaghetti code) functions.
