@@ -1,4 +1,4 @@
-# JVM tuning
+## JVM
 
 In general it is recommended to run both the indexer and web application with `-XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=/some/sensible/place/to/store/jvm/dumps` in order to capture the JVM dumps in case of out-of-memory exception so that is possible to analyze the dumps with tools like `jhat` or http://www.eclipse.org/mat/
 
@@ -119,3 +119,7 @@ LimitRequestFieldSize 65536
 If multi-project search is performed frequently, it might be good to warm
 up file system cache after each reindex. This can be done e.g. with
 <https://github.com/hoytech/vmtouch>
+
+## Suggester
+
+It is recommended to store the [Suggester](https://github.com/oracle/opengrok/wiki/Suggester) data on SSD/Flash. This benefits both the suggester rebuild operation as well as web application startup (performs suggester initialization).
