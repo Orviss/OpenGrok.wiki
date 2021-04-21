@@ -122,4 +122,4 @@ up file system cache after each reindex. This can be done e.g. with
 
 ## Suggester
 
-It is recommended to store the [Suggester](https://github.com/oracle/opengrok/wiki/Suggester) data on SSD/Flash. This benefits both the suggester rebuild operation as well as web application startup (performs suggester initialization).
+It is recommended to store the [Suggester](https://github.com/oracle/opengrok/wiki/Suggester) data on SSD/Flash. This benefits both the suggester rebuild operation (that happens during reindex and/or periodically) as well as web application startup (performs suggester initialization).
