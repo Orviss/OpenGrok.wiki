@@ -38,9 +38,9 @@ The setting of per-project tunables is done in read-only configuration file (see
 
 **Warning**: keep in mind that this way the read-only configuration can only be used for initial global indexing. After that comment per-project settings out in read-only configuration and use [RESTful API](https://github.com/oracle/opengrok/wiki/Web-services) to set per project properties. For more info see https://github.com/oracle/opengrok/issues/2147
 
-## Tunables
+## Properties
 
-Tunable | Type | Since version | Meaning
+Property | Type | Since version | Meaning
 --------|------|---------------|--------
 `navigateWindowEnabled` | boolean | 1.1 | display navigate window automatically when browsing xrefs
 `tabSize` | integer | pre 0.12 | size of tabulator in spaces. **project reindex is necessary after changing the value !**
