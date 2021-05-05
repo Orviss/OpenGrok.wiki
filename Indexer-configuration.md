@@ -34,6 +34,29 @@ The username/password for Subversion repositories is set via environment variabl
 
 These are common for all Subversion repositories. They will most probably need to be set for the web application as well.
 
+## Java system properties
+
+The indexer has to be able to run the Source Code Management commands. If they are located in non standard directories, the Java system properties have to be used.
+
+`bk`: `-Dorg.opengrok.indexer.history.BitKeeper`                                
+`hg`: `-Dorg.opengrok.indexer.history.Mercurial`                                
+`cvs`: `-Dorg.opengrok.indexer.history.cvs`                                     
+`svn`: `-Dorg.opengrok.indexer.history.Subversion`                              
+`sccs`: `-Dorg.opengrok.indexer.history.SCCS`                                   
+`cleartool`: `-Dorg.opengrok.indexer.history.ClearCase`                         
+`git`: `-Dorg.opengrok.indexer.history.git`                                     
+`p4`: `-Dorg.opengrok.indexer.history.Perforce`                                 
+`mtn`: `-Dorg.opengrok.indexer.history.Monotone`                                
+`blame`: `-Dorg.opengrok.indexer.history.RCS`                                   
+`bzr`: `-Dorg.opengrok.indexer.history.Bazaar`
+
+Note: these are Java options, not indexer options, so they have to be used like so:
+
+```
+java -Dorg.opengrok.indexer.history.Mercurial=/my/very/alternative/path/to/hg \
+    -jar opengrok.jar -H -S -P -s /opengrok/src -d /opengrok/data ...
+```
+
 ## Custom ctags configuration
 
 To make ctags recognize additional symbols/definitions/etc. it is possible to
