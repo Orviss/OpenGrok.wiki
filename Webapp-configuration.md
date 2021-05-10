@@ -224,7 +224,7 @@ Tunable | Type | Since version | Meaning
 Read-only configuration snippet for the `authenticationTokens`:
 
 ```xml
-<void property="authenticationTokens">
+  <void property="authenticationTokens">
    <void method="add">
     <string>bar</string>
    </void>
