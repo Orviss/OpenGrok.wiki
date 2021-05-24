@@ -6,8 +6,7 @@ The easiest way to build (or modify) {OpenGrok is by using any modern IDE, but y
 
 You need the following:
 
-* [http://java.sun.com/javase/downloads/index.jsp JDK] 1.8 or higher
-* [https://maven.apache.org Maven]
+* [http://java.sun.com/javase/downloads/index.jsp JDK] 11 or higher
 * The source code is located in a [http://git-scm.com/ git] repository
 * First build has to happen with mvn which downloads all dependencies
 
@@ -33,8 +32,8 @@ If you use NetBeans you should be able to open OpenGrok as a project and build i
 
 If you want to build from the command line, execute the following command (it will need internet connection first time, so setup any proxies if needed):
 
- mvn compile
+ ./mvnw compile
 
 or (to clean and start from scratch)
 
- mvn clean compile
+ ./mvnw clean compile
