@@ -46,6 +46,8 @@ projects:
     proxy: true
   opengrok-stable:
     disabled: true
+  foo:
+    incoming_check: false
   userland:
     proxy: true
     hook_timeout: 3600
@@ -147,6 +149,13 @@ If pre and post mirroring hooks are specified, they are run before and after pro
 ## Timeouts
 
 Both repository synchronization commands and hooks can have a timeout. By default there is no timeout, unless specified in the configuration file. There are global and per project timeouts, the latter overriding the former. For instance, in the above configuration file, the `userland` project overrides global hook timeout to 1 hour while inheriting the command timeout.
+
+## Overriding incoming check
+
+The `opengrok-mirror` can be run with the `-I` option to perform a check whether there are any incoming changes from the parent repository. 
+If there are no incoming changes, `opengrok-mirror` exits with return code of 2. This code is interpreted by the `opengrok-sync` program in a special way - it will skip subsequent processing for given project, avoiding running the indexer unnecessarily.
+
+The `incoming_check` configuration property can be used to override. It can be set on global and per project level.
 
 ## Disabled project handling
 
