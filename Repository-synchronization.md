@@ -38,6 +38,9 @@ hookdir: /tmp/hooks
 logdir: /tmp/logs
 command_timeout: 300
 hook_timeout: 1200
+# as if opengrok-mirror was run with -I
+incoming_check: true
+
 #
 # Per project configuration.
 #
@@ -47,6 +50,7 @@ projects:
   opengrok-stable:
     disabled: true
   foo:
+    # override the incoming check for this project
     incoming_check: false
   userland:
     proxy: true
