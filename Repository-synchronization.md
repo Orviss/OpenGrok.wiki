@@ -142,6 +142,10 @@ The `opengrok-stable` project is marked as disabled. This means that the `opengr
 
 Some repositories under the project are not meant to be synchronized (e. g. the remote does not exist anymore or it is a testing repository for tests in that project). `opengrok-mirror` can ignore them if you provide them in the `ignored_repos` list. This is a list of paths relative to the matched project (see [project-matching](https://github.com/oracle/opengrok/wiki/Repository-synchronization#project-matching)) and supports filename glob expansion (see the example).
 
+## Ignoring errors
+
+`opengrok-mirror` returns distinct codes that are interpreted by `opengrok-sync`. When a repository fails to sync, e.g. because there are uncommitted changes, `opengrok-mirror` returns 1 that signifies an error and `opengrok-sync` terminates the execution. To make it always return 0, the `ignore_errors` configuration property can be set both per project and on global configuration level. This setting is handy when using `opengrok-sync` with a project under development where uncommitted files are common occurrence.
+
 ## Batch mode
 
 In batch mode, log messages will be written to a log file under the `logdir` directory specified in the configuration and rotated for each run, up to default count (8) or count specified using the `--backupcount` option.
