@@ -2,6 +2,8 @@
 
 In general it is recommended to run both the indexer and web application with `-XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=/some/sensible/place/to/store/jvm/dumps` in order to capture the JVM dumps in case of out-of-memory exception so that is possible to analyze the dumps with tools like `jhat` or http://www.eclipse.org/mat/
 
+The usual JVM heap size for the indexer is 8 GB.
+
 ## Indexer
 
 If you run the Indexer via the `opengrok-indexer` script, keep in mind that by default it does not set Java heap size so it will use the default value.
