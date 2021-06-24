@@ -11,6 +11,12 @@ This **might not** be enough, especially for large projects such as [AOSP](https
 
 The usual JVM heap size for the indexer is 8 GB. The heap usage can be monitored, see https://github.com/oracle/opengrok/wiki/Monitoring#indexer
 
+The heap size usage depends on the level of parallelism used by the indexer. Generally, the higher parallelism, the higher heap usage will be.
+
+Also, when history cache is created for a repository with large amount of changesets, this could consume the heap significantly. Because of this, the history for some repositories (Mercurial, Git) is handled in chunks to limit the memory requirements. The size of the chunks (i.e. the number of changesets to process in one go) can be tuned. The higher the chunks size, the higher memory usage will be however the indexer may finish quickly.
+
+See https://github.com/oracle/opengrok/wiki/Indexer-configuration#indexer-tunables for details.
+
 ### Git Merge commits
 
 It is possible to disable handling of merge commits in Git via global/per-project configuration. If you have repository with rich history, this might help.
