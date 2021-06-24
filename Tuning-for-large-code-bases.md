@@ -19,7 +19,7 @@ See https://github.com/oracle/opengrok/wiki/Indexer-configuration#indexer-tunabl
 
 ### Git Merge commits
 
-It is possible to disable handling of merge commits in Git via global/per-project configuration. If you have repository with rich history, this might help.
+It is possible to disable handling of merge commits in Git via global/per-project configuration. If you have repository with rich history, this might help. Also see the above for history chunk size.
 
 ### Lucene flush buffer size
 
