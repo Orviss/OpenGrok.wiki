@@ -28,6 +28,8 @@ See https://github.com/OpenGrok/platform for OS specific integration.
 
 It is expected that the indexer is usually run with 8 GB JVM heap. For the web app more memory will be required.
 
+See https://github.com/oracle/opengrok/wiki/Tuning-for-large-code-bases for details.
+
 # Downloading the distribution tar ball and setting up directory structure
 
 First, download the latest version from https://github.com/oracle/opengrok/releases
