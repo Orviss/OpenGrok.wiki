@@ -8,13 +8,11 @@ To understand the source code, you can peruse generated [Javadocs](https://oracl
 
 OpenGrok can be built and tested on any system with Java. You will need:
 
-1. At least JDK 11
-1. [Universal ctags](https://github.com/universal-ctags) (built from source)
-1. Git (for cloning the repository)
-1. Subversion (needed for successful build)
+1. JDK 11 or newer
+1. [Universal ctags](https://github.com/universal-ctags) (ideally built from source, avoid installing from `snap` as that does not work universally)
+1. Git (for cloning the repository and also for running some tests)
 1. Any modern IDE (e.g. [IDEA](https://www.jetbrains.com/idea/), [Eclipse](http://www.eclipse.org/downloads/packages/))
 1. Python 3.x (for OpenGrok tools)
-1. other SCMs 
 
 Also, it would not hurt if you created an issue (https://github.com/oracle/OpenGrok/issues) and mentioned that you will be working on it.
 
