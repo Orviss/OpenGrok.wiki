@@ -74,7 +74,7 @@ This file will be passed to the Java program used to run the indexer using the s
 
 ## Check permisions
 
-Now is is also good time to ensure the web application can read from and indexer can write to certain directories. The indexer will need to write to `/opengrok/{data,log}` and the web application will need to be able to read from `/opengrok/{src,etc,data}`.
+Now is is also good time to ensure the web application and indexer can read from and write to certain directories. The indexer will need to write to the data root (`/opengrok/{data,log}` in this case) and the web application will need to be able to read from source root, configuration, data root (`/opengrok/{src,etc,data}` in this case). The web application also has to be able to write to the `suggester` directory under the data root (`/opengrok/data/suggester` in this case), otherwise the suggester will not work.
 
 # Creating the index
 
