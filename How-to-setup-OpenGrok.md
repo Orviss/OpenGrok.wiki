@@ -132,7 +132,7 @@ Then you can use [defined commands](https://github.com/oracle/opengrok/tree/mast
 
 ## <u>Step.2</u> - Deploy the web application
 
-Install web application container of your choice (e.g. [Tomcat](http://tomcat.apache.org/), [Glassfish](https://glassfish.dev.java.net/)).
+Install web application container of your choice (e.g. [Tomcat](http://tomcat.apache.org/), [Glassfish](https://javaee.github.io/glassfish/)).
 
 The web application is distributed in the form of [WAR archive file](https://en.wikipedia.org/wiki/WAR_(file_format)) called `source.war` by default. The WAR file is part of the release archive; it is located under the `lib` directory. To deploy the application, it means to copy the `.war` file to the location where the application container will detect it and deploy the web application. The container application will usually detect the new file (even if previous version of the web application is already running), unpack the archive and start the web application. Usually, it is not necessary to unpack the archive by hand. It depends on the container server how quickly it will discover the new archive; usually it takes just a couple of seconds. The destination directory varies per application server. For example for Tomcat 8 it might be something like `/var/tomcat8/webapps` however this could vary based on operating system as well. So, if you copy the archive to say `/var/tomcat8/webapps/source.war`, the application server will extract the contents of the archive to the `/var/tomcat8/webapps/source/` directory.
 
