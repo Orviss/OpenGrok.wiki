@@ -11,7 +11,7 @@ You need the following:
   - avoid Exuberant ctags, they are not maintained anymore and OpenGrok does not run with it
   - when on Linux distribution avoid using the ctags package from [snap](https://snapcraft.io/) since it employs security restrictions and fails during indexing
   - using ctags from [Chocolatey](https://chocolatey.org/) on Windows works fine
-- A servlet container like [GlassFish](https://javaee.github.io/glassfish/) or [Tomcat](http://tomcat.apache.org) 10.0 or later
+- A servlet container like [GlassFish](https://glassfish.org) or [Tomcat](http://tomcat.apache.org) 10.0 or later
   - should be using at the same version of Java as specified above or later
 - If history is needed, appropriate SCM binaries (in some cases also local CVS/Subversion repository) must be present on the system (e.g. [Subversion](http://subversion.tigris.org) or [Mercurial](http://www.selenic.com/mercurial/wiki/index.cgi) or SCCS or ... )
   - Git version 2.6 or higher for GIT repositories (see PR [#1314](https://github.com/oracle/opengrok/pull/1314) for more info)
@@ -132,7 +132,7 @@ Then you can use [defined commands](https://github.com/oracle/opengrok/tree/mast
 
 ## <u>Step.2</u> - Deploy the web application
 
-Install web application container of your choice (e.g. [Tomcat](http://tomcat.apache.org/), [Glassfish](https://javaee.github.io/glassfish/)).
+Install web application container of your choice (e.g. [Tomcat](http://tomcat.apache.org/), [Glassfish](https://glassfish.org)).
 
 The web application is distributed in the form of [WAR archive file](https://en.wikipedia.org/wiki/WAR_(file_format)) called `source.war` by default. The WAR file is part of the release archive; it is located under the `lib` directory. To deploy the application, it means to copy the `.war` file to the location where the application container will detect it and deploy the web application. The container application will usually detect the new file (even if previous version of the web application is already running), unpack the archive and start the web application. Usually, it is not necessary to unpack the archive by hand. It depends on the container server how quickly it will discover the new archive; usually it takes just a couple of seconds. The destination directory varies per application server. For example for Tomcat 8 it might be something like `/var/tomcat8/webapps` however this could vary based on operating system as well. So, if you copy the archive to say `/var/tomcat8/webapps/source.war`, the application server will extract the contents of the archive to the `/var/tomcat8/webapps/source/` directory.
 
