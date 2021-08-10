@@ -54,7 +54,7 @@ or so open files due to all the Java `jmod` files being open.
 It is noted that the hard and soft limit for open files of 10240 works for mid
 sized repositories and so the recommendation is to start with 10240.
 
-The resource limits can be se also when using the `opengrok-sync` tool in the configuration for given command, using the:
+The resource limits can be se also set when using the `opengrok-sync` tool in the configuration for given command, using the:
 ```yml
 limits: {RLIMIT_NOFILE: 2048}
 ```
