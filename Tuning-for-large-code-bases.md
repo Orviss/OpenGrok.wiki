@@ -47,12 +47,21 @@ For Solaris you might want to use also `-J=-d64`
 
 The initial index creation process is resource intensive and often the error
 `java.io.IOException: error=24, Too many open files` appears in the logs. To
-avoid this increase the `ulimit` value to a higher number.
+avoid this, increase the `ulimit` value to a higher number.
 
+With the Java modularization, the indexer itself will have easily 250 or so open files due to all the Java `jmod` files being open.
 It is noted that the hard and soft limit for open files of 10240 works for mid
 sized repositories and so the recommendation is to start with 10240.
 
-If you get a similar error, but for threads:
+The resource limits can be se also when using the `opengrok-sync` tool in the configuration for given command, using the:
+```yml
+limits: {RLIMIT_NOFILE: 2048}
+```
+directive.
+
+### Thread limits
+
+If you get a similar error to the open files limit, but for threads:
 `java.lang.OutOfMemoryError: unable to create new native thread `
 it might be due to strict security limits and you need to increase the limits.
 
