@@ -58,7 +58,7 @@ The resource limits can be se also set when using the `opengrok-sync` tool in th
 ```yml
 limits: {RLIMIT_NOFILE: 2048}
 ```
-directive.
+directive in the configuration file.
 
 ### Thread limits
 
