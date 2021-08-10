@@ -157,42 +157,23 @@ To specify default projects, either use:
 
 # Path Descriptions
 
-OpenGrok can use path descriptions in various places (e.g. while showing
-directory listings or search results).
+OpenGrok can use path descriptions in various places (e.g. while showing directory listings or in search results).
 
-The descriptions are contained in plain text file normally called `paths.tsv`.
+For the path descriptions to be put into effect use [RESTful API](/OpenGrok/OpenGrok/wiki/Web-services), in particular the [/system/pathdesc](https://opengrok.docs.apiary.io/#reference/0/path-descriptions/updates-path-descriptions-for-web-application) endpoint.
 
-The file contains descriptions for directories - one per line. Path to the
-directory and its description are separated by tab. The path to the directory
-is absolute path under the source root directory.
-
-For example, if the source root directory contains the following directories:
-
-* foo
-* bar
-* bar/blah
-* random
-* random/code
-
-then the `paths.tsv` file contents can look like this:
-
-```
-/foo  source code for foo
-/bar  source code for bar
-/bar/blah source code for blah
-```
-
-Note that just some paths can have a description.
-
-For the path descriptions to be put into effect use [RESTful API](/OpenGrok/OpenGrok/wiki/Web-services) call like so:
+For example call it like so:
 
 ```shell
-curl -i -X POST -H "Content-Type: text/plain" \
-    --data-binary "@/opengrok/etc/paths.tsv" \
+curl -i -X POST -H "Content-Type: application/json" \
+    --data-binary "@/opengrok/etc/paths.json" \
     http://localhost:8080/source/api/v1/system/pathdesc
 ```
 
-where `/opengrok/etc/paths.tsv` is path to the plain text file with path descriptions.
+where `/opengrok/etc/paths.json` is path to the file with path descriptions in JSON format. These descriptions will replace any pre-existing descriptions.
+
+The web application will take the descriptions and stores them in the `dtags.eftar` file under the data root.
+Next time the web application is redeployed, it will read the contents of the file and apply the descriptions.
+So, it is only necessary to invoke the API endpoint when path description update is needed.
 
 # Configuration tunables
 
