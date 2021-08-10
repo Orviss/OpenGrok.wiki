@@ -49,7 +49,8 @@ The initial index creation process is resource intensive and often the error
 `java.io.IOException: error=24, Too many open files` appears in the logs. To
 avoid this, increase the `ulimit` value to a higher number.
 
-With the Java modularization, the indexer itself will have easily 250 or so open files due to all the Java `jmod` files being open.
+With the Java modularization, the indexer process by itself (not performing any indexing) will have easily 250
+or so open files due to all the Java `jmod` files being open.
 It is noted that the hard and soft limit for open files of 10240 works for mid
 sized repositories and so the recommendation is to start with 10240.
 
