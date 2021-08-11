@@ -51,8 +51,8 @@ avoid this, increase the `ulimit` value to a higher number.
 
 With the Java modularization, the indexer process by itself (not performing any indexing) will have easily 250
 or so open files due to all the Java `jmod` files being open.
-It is noted that the hard and soft limit for open files of 10240 works for mid
-sized repositories and so the recommendation is to start with 10240.
+
+It is noted that the hard and soft limit for open files of 10240 works for mid-sized repositories and so the recommendation is to start with that value. Also, the higher parallelism of the indexer, the higher the limit has to be. See parallelism related tunables in https://github.com/oracle/opengrok/wiki/Indexer-configuration , in particular the `indexingParallelism` tunable. The parallelism can be also set by using the indexer command line options.
 
 The resource limits can be se also set when using the `opengrok-sync` tool in the configuration for given command, using the:
 ```yml
