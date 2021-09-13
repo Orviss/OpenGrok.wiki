@@ -83,10 +83,22 @@ It is possible to override the repository commands with:
 
 ```yaml
 commands:
-  git: /usr/local/bin/git
   hg: /usr/bin/hg
   svn: /usr/bin/svn
   teamware: /ontools/onnv-tools-i386/teamware/bin
+```
+
+If you override only one of the commands, the tools will use the default internal logic to perform the other command.
+For a special case when you want to override one of the commands while using the default routine
+for the other **with different repository command**, use following syntax:
+
+```yaml
+commands:
+  git:
+    # override repository command
+    command: /my/custom/git
+    # override incoming check with custom command (/my/custom/git is not called for incoming check)
+    incoming: ['/bin/echo', 'some new changes!']
 ```
 
 ### Custom sync command
