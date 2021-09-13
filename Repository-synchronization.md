@@ -83,6 +83,7 @@ It is possible to override the repository commands with:
 
 ```yaml
 commands:
+  git: /usr/local/bin/git
   hg: /usr/bin/hg
   svn: /usr/bin/svn
   teamware: /ontools/onnv-tools-i386/teamware/bin
