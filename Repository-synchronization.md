@@ -88,6 +88,16 @@ commands:
   teamware: /ontools/onnv-tools-i386/teamware/bin
 ```
 
+When this basic configuration is not enough for you, it is possible to override the logic by providing custom
+command for each task:
+
+```yaml
+commands:
+  git:
+    incoming: ['/bin/echo', 'some new changes!']
+    sync: ['git', 'pull']
+```
+
 If you override only one of the commands, the tools will use the default internal logic to perform the other command.
 For a special case when you want to override one of the commands while using the default routine
 for the other **with different repository command**, use following syntax:
