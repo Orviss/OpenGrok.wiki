@@ -86,6 +86,7 @@ commands:
   git: /usr/local/bin/git
   hg: /usr/bin/hg
   svn: /usr/bin/svn
+  # Note: unlike other repository types, Teamware needs a path to the binaries, i.e. directory.
   teamware: /ontools/onnv-tools-i386/teamware/bin
 ```
 
